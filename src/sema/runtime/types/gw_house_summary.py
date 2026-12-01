@@ -10,10 +10,10 @@ from sema.runtime.property_format import UTCMilliseconds
 from sema.runtime.property_format import UUID4Str
 from sema.runtime.property_format import UtcIso8601Seconds
 from sema.runtime.types.gw_house_operating_status import GwHouseOperatingStatus
-from sema.runtime.types.layout_lite import LayoutLite
 from sema.runtime.types.old_versions.layout_lite_011 import LayoutLite011
 from sema.runtime.types.old_versions.layout_lite_012 import LayoutLite012
 from sema.runtime.types.old_versions.layout_lite_013 import LayoutLite013
+from sema.runtime.types.old_versions.layout_lite_014 import LayoutLite014
 
 
 class GwHouseSummary(SemaType):
@@ -23,7 +23,7 @@ class GwHouseSummary(SemaType):
     ta_g_node_id: UUID4Str
     g_node_alias: LeftRightDot
     display_name: str | None = None
-    layout: LayoutLite011 | LayoutLite012 | LayoutLite013 | LayoutLite | None = None
+    layout: LayoutLite011 | LayoutLite012 | LayoutLite013 | LayoutLite014 | None = None
     operating_status: GwHouseOperatingStatus | None = None
     latest_snapshot_time: UtcIso8601Seconds | None = None
     longest_running_zone_name: SpaceheatName | None = None

@@ -59,6 +59,7 @@ from sema.runtime.types.g_node_reparent_cmd import GNodeReparentCmd
 from sema.runtime.types.glitch import Glitch
 from sema.runtime.types.gpio_relay_component_gt import GpioRelayComponentGt
 from sema.runtime.types.gpio_sensor_component_gt import GpioSensorComponentGt
+from sema.runtime.types.gregorian_holiday import GregorianHoliday
 from sema.runtime.types.gridworks_ack import GridworksAck
 from sema.runtime.types.gridworks_event_comm_mqtt_connect import (
     GridworksEventCommMqttConnect,
@@ -227,6 +228,7 @@ from sema.runtime.types.relay_actor_config import RelayActorConfig
 from sema.runtime.types.relay_control_config import RelayControlConfig
 from sema.runtime.types.report import Report
 from sema.runtime.types.report_event import ReportEvent
+from sema.runtime.types.residential_tou_tariff import ResidentialTouTariff
 from sema.runtime.types.scada_board_component_gt import ScadaBoardComponentGt
 from sema.runtime.types.scada_control_capabilities import ScadaControlCapabilities
 from sema.runtime.types.scada_params import ScadaParams
@@ -266,6 +268,9 @@ from sema.runtime.types.ticklist_hall import TicklistHall
 from sema.runtime.types.ticklist_hall_report import TicklistHallReport
 from sema.runtime.types.ticklist_reed import TicklistReed
 from sema.runtime.types.ticklist_reed_report import TicklistReedReport
+from sema.runtime.types.tou_delivery_price import TouDeliveryPrice
+from sema.runtime.types.tou_period_schedule import TouPeriodSchedule
+from sema.runtime.types.tou_season import TouSeason
 from sema.runtime.types.weather import Weather
 from sema.runtime.types.weather_forecast import WeatherForecast
 from sema.runtime.types.web_server_component_gt import WebServerComponentGt
@@ -330,6 +335,7 @@ __all__ = [
     "Glitch",
     "GpioRelayComponentGt",
     "GpioSensorComponentGt",
+    "GregorianHoliday",
     "GridworksAck",
     "GridworksEventCommMqttConnect",
     "GridworksEventCommMqttDisconnect",
@@ -472,6 +478,7 @@ __all__ = [
     "RelayControlConfig",
     "Report",
     "ReportEvent",
+    "ResidentialTouTariff",
     "ScadaBoardComponentGt",
     "ScadaControlCapabilities",
     "ScadaParams",
@@ -503,6 +510,9 @@ __all__ = [
     "TicklistHallReport",
     "TicklistReed",
     "TicklistReedReport",
+    "TouDeliveryPrice",
+    "TouPeriodSchedule",
+    "TouSeason",
     "Weather",
     "WeatherForecast",
     "WebServerComponentGt",

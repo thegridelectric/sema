@@ -580,4 +580,100 @@ UTCSeconds = Annotated[
 ]
 """,
     },
+    "https.url": {
+        "class_name": "HttpsUrl",
+        "pattern": r"^https://[^\s]+$",
+        "methods": """
+def is_https_url(v: str) -> str:
+    if not isinstance(v, str):
+        raise ValueError(f"<{v}>: https.url must be a string.")
+
+    if not HTTPS_URL_PATTERN.fullmatch(v):
+        raise ValueError(f"<{v}>: Fails https.url format.")
+
+    return v
+""",
+        "annotated_type": """
+HttpsUrl = Annotated[
+    str,
+    BeforeValidator(is_https_url),
+]
+""",
+    },
+    "iso.date": {
+        "class_name": "IsoDate",
+        "pattern": r"^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "methods": """
+def is_iso_date(v: str) -> str:
+    if not isinstance(v, str):
+        raise ValueError(f"<{v}>: iso.date must be a string.")
+
+    if not ISO_DATE_PATTERN.fullmatch(v):
+        raise ValueError(f"<{v}>: Fails iso.date format.")
+
+    return v
+""",
+        "annotated_type": """
+IsoDate = Annotated[
+    str,
+    BeforeValidator(is_iso_date),
+]
+""",
+    },
+    "month.day": {
+        "class_name": "MonthDay",
+        "pattern": r"^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "methods": """
+def is_month_day(v: str) -> str:
+    if not isinstance(v, str):
+        raise ValueError(f"<{v}>: month.day must be a string.")
+
+    if not MONTH_DAY_PATTERN.fullmatch(v):
+        raise ValueError(f"<{v}>: Fails month.day format.")
+
+    return v
+""",
+        "annotated_type": """
+MonthDay = Annotated[
+    str,
+    BeforeValidator(is_month_day),
+]
+""",
+    },
+    "month.number": {
+        "class_name": "MonthNumber",
+        "imports": ["from pydantic import Field, StrictInt"],
+        "methods": """
+def is_month_number(v: int) -> int:
+    if not isinstance(v, int):
+        raise TypeError("Not an int!")
+    if v < 1 or v > 12:
+        raise ValueError(f"{v} must be a month of the year, 1 through 12")
+    return v
+""",
+        "annotated_type": """
+MonthNumber = Annotated[
+    StrictInt,
+    Field(ge=1, le=12),
+]
+""",
+    },
+    "month.weekday.ordinal": {
+        "class_name": "MonthWeekdayOrdinal",
+        "imports": ["from pydantic import Field, StrictInt"],
+        "methods": """
+def is_month_weekday_ordinal(v: int) -> int:
+    if not isinstance(v, int):
+        raise TypeError("Not an int!")
+    if v < 1 or v > 5:
+        raise ValueError(f"{v} must be an occurrence of a weekday in a month, 1 through 5")
+    return v
+""",
+        "annotated_type": """
+MonthWeekdayOrdinal = Annotated[
+    StrictInt,
+    Field(ge=1, le=5),
+]
+""",
+    },
 }

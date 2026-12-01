@@ -20,8 +20,8 @@ from sema.runtime.types.gw_house0_no_sieg_family_params import (
     GwHouse0NoSiegFamilyParams,
 )
 from sema.runtime.types.gw_nolan_family_params import GwNolanFamilyParams
-from sema.runtime.types.gw_tou_tariff import GwTouTariff
 from sema.runtime.types.heating_curve import HeatingCurve
+from sema.runtime.types.residential_tou_tariff import ResidentialTouTariff
 from sema.runtime.types.zero_ten_power_on import ZeroTenPowerOn
 
 
@@ -50,7 +50,7 @@ class GwOperationalParams(SemaType):
     market_product_name: GwMarketProductName
     flo_tuning: FloTuningAlice | FloTuningBruce
     weather_bundle_name: LeftRightDot
-    tariff: GwTouTariff
+    tariff: ResidentialTouTariff
     type_name: Literal["gw.operational.params"] = "gw.operational.params"
     version: Literal["000"] = "000"
 

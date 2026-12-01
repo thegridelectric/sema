@@ -89,6 +89,7 @@ types:
       - gw.readings:001
       - layout.lite:013
       - layout.lite:014
+      - layout.lite:015
       - scada.control.capabilities:002
       - scada.control.capabilities:003
   derived.channel.gt:
@@ -115,6 +116,7 @@ types:
       - gw.readings:001
       - layout.lite:013
       - layout.lite:014
+      - layout.lite:015
   device.component.gt:
     '000':
       used_by:
@@ -277,6 +279,10 @@ types:
       - gw.house0.no.sieg:000
       - gw.katahdin.layout:000
       - gw.nolan.layout:000
+  gregorian.holiday:
+    '000':
+      used_by:
+      - residential.tou.tariff:000
   gw.boiler.backup:
     '001':
       used_by:
@@ -349,15 +355,16 @@ types:
       used_by:
       - layout.lite:013
       - layout.lite:014
+      - layout.lite:015
   gw.tou.tariff:
     '000':
       used_by:
-      - gw.operational.params:000
       - layout.lite:014
   gw.tou.window:
     '000':
       used_by:
       - gw.tou.tariff:000
+      - tou.period.schedule:000
   gw.water.store:
     '000':
       used_by:
@@ -781,6 +788,11 @@ types:
       used_by:
       - report.event:003
       - report.event:004
+  residential.tou.tariff:
+    '000':
+      used_by:
+      - gw.operational.params:000
+      - layout.lite:015
   scada.board.component.gt:
     '000':
       used_by:
@@ -879,6 +891,7 @@ types:
       - gw.nolan.layout:000
       - layout.lite:013
       - layout.lite:014
+      - layout.lite:015
       - new.command.tree:003
       - scada.control.capabilities:002
       - scada.control.capabilities:003
@@ -906,6 +919,18 @@ types:
     '101':
       used_by:
       - ticklist.reed.report:000
+  tou.delivery.price:
+    '000':
+      used_by:
+      - residential.tou.tariff:000
+  tou.period.schedule:
+    '000':
+      used_by:
+      - residential.tou.tariff:000
+  tou.season:
+    '000':
+      used_by:
+      - residential.tou.tariff:000
   web.server.component.gt:
     '001':
       used_by:
@@ -944,7 +969,13 @@ enums:
   day.of.week:
     '000':
       used_by:
+      - gregorian.holiday:000
       - gw.tou.window:000
+      - residential.tou.tariff:000
+  electric.utility:
+    '000':
+      used_by:
+      - residential.tou.tariff:000
   fis.authorization.decision:
     '000':
       used_by:
@@ -1233,6 +1264,10 @@ enums:
       - gw.house0.no.sieg:000
       - gw.katahdin.layout:000
       - gw.nolan.layout:000
+  holiday.observance:
+    '000':
+      used_by:
+      - residential.tou.tariff:000
   hp.boss.state:
     '000':
       used_by:
@@ -1456,6 +1491,12 @@ enums:
       used_by:
       - gw1.zone.call.circuit:000
       - gw1.zone.thermostat:000
+  tou.period:
+    '000':
+      used_by:
+      - residential.tou.tariff:000
+      - tou.delivery.price:000
+      - tou.period.schedule:000
   turn.hp.on.off:
     '000':
       used_by:
@@ -1520,10 +1561,17 @@ formats:
   hh.mm:
     used_by:
     - gw.tou.window:000
+  https.url:
+    used_by:
+    - residential.tou.tariff:000
   iana.timezone.str:
     used_by:
     - gw.tou.tariff:000
     - gw.weather.location.gt:001
+    - residential.tou.tariff:000
+  iso.date:
+    used_by:
+    - residential.tou.tariff:000
   left.right.dot:
     used_by:
     - analog.dispatch:000
@@ -1644,6 +1692,7 @@ formats:
     - layout.lite:012
     - layout.lite:013
     - layout.lite:014
+    - layout.lite:015
     - machine.states:000
     - market.product:000
     - market.terms:000
@@ -1662,6 +1711,7 @@ formats:
     - report:001
     - report:002
     - report:003
+    - residential.tou.tariff:000
     - scada.control.capabilities:000
     - scada.control.capabilities:001
     - scada.control.capabilities:002
@@ -1712,6 +1762,16 @@ formats:
     - latest.price:000
     - latest.price:001
     - latest.price:002
+  month.day:
+    used_by:
+    - gregorian.holiday:000
+    - tou.season:000
+  month.number:
+    used_by:
+    - gregorian.holiday:000
+  month.weekday.ordinal:
+    used_by:
+    - gregorian.holiday:000
   non.empty.string:
     used_by:
     - fis.connect.claims:000
@@ -1842,6 +1902,7 @@ formats:
     - i2c.thermistor.interface.capability:000
     - pico.btu.meter.component.gt:000
     - sim.pico.btu.meter.component.gt:000
+    - tou.delivery.price:000
   positive.int:
     used_by:
     - ads.channel.config:000
@@ -2192,6 +2253,7 @@ formats:
     - layout.lite:012
     - layout.lite:013
     - layout.lite:014
+    - layout.lite:015
     - machine.states:000
     - market.terms:000
     - new.command.tree:000
@@ -2397,6 +2459,7 @@ formats:
     - layout.lite:012
     - layout.lite:013
     - layout.lite:014
+    - layout.lite:015
     - market.product:000
     - pico.btu.meter.component.gt:000
     - pico.flow.module.component.gt:000

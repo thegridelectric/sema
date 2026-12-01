@@ -7,6 +7,7 @@ from sema.runtime.enums.change_relay_state import ChangeRelayState
 from sema.runtime.enums.change_valve_state import ChangeValveState
 from sema.runtime.enums.change_zone_call_source import ChangeZoneCallSource
 from sema.runtime.enums.day_of_week import DayOfWeek
+from sema.runtime.enums.electric_utility import ElectricUtility
 from sema.runtime.enums.fis_authorization_decision import FisAuthorizationDecision
 from sema.runtime.enums.fis_authorization_reason import FisAuthorizationReason
 from sema.runtime.enums.five_v_boss_state import FiveVBossState
@@ -70,6 +71,7 @@ from sema.runtime.enums.gw_weather_forecast_fidelity import GwWeatherForecastFid
 from sema.runtime.enums.gw_zone_emitter_type import GwZoneEmitterType
 from sema.runtime.enums.heat_pump_control import HeatPumpControl
 from sema.runtime.enums.heatcall_source import HeatcallSource
+from sema.runtime.enums.holiday_observance import HolidayObservance
 from sema.runtime.enums.hp_boss_state import HpBossState
 from sema.runtime.enums.hp_loop_keep_send import HpLoopKeepSend
 from sema.runtime.enums.hz_calc_method import HzCalcMethod
@@ -111,6 +113,7 @@ from sema.runtime.enums.ta_validation_state import TaValidationState
 from sema.runtime.enums.temp_calc_method import TempCalcMethod
 from sema.runtime.enums.thermistor_data_method import ThermistorDataMethod
 from sema.runtime.enums.thermostat_kind import ThermostatKind
+from sema.runtime.enums.tou_period import TouPeriod
 from sema.runtime.enums.turn_5v_on_off import Turn5vOnOff
 from sema.runtime.enums.turn_hp_on_off import TurnHpOnOff
 from sema.runtime.enums.valve_open_or_closed import ValveOpenOrClosed
@@ -131,6 +134,7 @@ __all__ = [
     "ChangeValveState",
     "ChangeZoneCallSource",
     "DayOfWeek",
+    "ElectricUtility",
     "FisAuthorizationDecision",
     "FisAuthorizationReason",
     "FiveVBossState",
@@ -186,6 +190,7 @@ __all__ = [
     "GwZoneEmitterType",
     "HeatPumpControl",
     "HeatcallSource",
+    "HolidayObservance",
     "HpBossState",
     "HpLoopKeepSend",
     "HzCalcMethod",
@@ -227,6 +232,7 @@ __all__ = [
     "TempCalcMethod",
     "ThermistorDataMethod",
     "ThermostatKind",
+    "TouPeriod",
     "Turn5vOnOff",
     "TurnHpOnOff",
     "ValveOpenOrClosed",
