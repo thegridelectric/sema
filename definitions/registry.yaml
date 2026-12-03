@@ -1,6 +1,6 @@
 metadata:
   registry_version: "1.0"
-  last_updated: "2026-12-01T13:45:00Z"
+  last_updated: "2026-12-03T19:05:00Z"
   maintainer: "gridworks-energy"
 
 formats:
@@ -308,7 +308,7 @@ enums:
       "000":
         schema_url: "https://schemas.electricity.works/enums/electric.utility/000"
         created: "2026-12-01T13:45:00Z"
-        status: "staging"
+        status: "published"
 
   fis.authorization.decision:
     latest_version: "000"
@@ -783,7 +783,7 @@ enums:
       "000":
         schema_url: "https://schemas.electricity.works/enums/holiday.observance/000"
         created: "2026-12-01T13:45:00Z"
-        status: "staging"
+        status: "published"
 
   hp.loop.keep.send:
     owner: gridworks-energy
@@ -1563,7 +1563,7 @@ enums:
       "000":
         schema_url: "https://schemas.electricity.works/enums/tou.period/000"
         created: "2026-12-01T13:45:00Z"
-        status: "staging"
+        status: "published"
 
   turn.5v.on.off:
     latest_version: "000"
@@ -3518,7 +3518,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/gregorian.holiday/000"
         created: "2026-12-01T13:45:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial version: Name, and one of MonthDay (month.day) or Month (month.number) + Weekday (day.of.week) + Ordinal (month.weekday.ordinal). Axiom 1: exactly one rule form, the triple all or nothing."
         direct_dependencies:
           structural:
@@ -6357,7 +6357,7 @@ types:
       "015":
         schema_url: "https://schemas.electricity.works/types/layout.lite/015"
         created: "2026-12-01T13:45:00Z"
-        status: "staging"
+        status: "published"
         summary: >-
           - Tariff: now residential.tou.tariff 000 in place of gw.tou.tariff 000, the full delivery tariff with its windows, seasons, prices and holidays, so a reader prices any hour from the projection alone.
         direct_dependencies:
@@ -7352,7 +7352,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/residential.tou.tariff/000"
         created: "2026-12-01T13:45:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial version: Alias, DisplayName, Utility (electric.utility), EffectiveDate (iso.date), SourceUrl (https.url), TimezoneStr, Seasons (tou.season list), Periods (tou.period.schedule list), DeliveryPrices (tou.delivery.price list), Holidays (gregorian.holiday list), HolidayObservance (holiday.observance), HolidayReadAs (day.of.week). Axioms 1-7: per-day window non-overlap; OffPeak has no windows; one entry per rung; seasons tile the leap year; prices complete; no duplicate holidays; Alias names the Utility."
         direct_dependencies:
           structural:
@@ -8300,7 +8300,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/tou.delivery.price/000"
         created: "2026-12-01T13:45:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial version: Season (a tou.season Name), Period (tou.period), UsdPerMwh (positive.float)."
         direct_dependencies:
           structural:
@@ -8317,7 +8317,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/tou.period.schedule/000"
         created: "2026-12-01T13:45:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial version: Period (tou.period), UtilityLabel, Windows (gw.tou.window list)."
         direct_dependencies:
           structural:
@@ -8334,7 +8334,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/tou.season/000"
         created: "2026-12-01T13:45:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial version: Name, Start and End (month.day, inclusive)."
         direct_dependencies:
           structural:
