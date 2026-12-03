@@ -10,7 +10,7 @@ from sema.runtime.property_format import UTCMilliseconds
 from sema.runtime.property_format import UUID4Str
 from sema.runtime.property_format import UtcIso8601Seconds
 from sema.runtime.types.gw_house_operating_status import GwHouseOperatingStatus
-from sema.runtime.types.gw_house_summary import GwHouseSummary
+from sema.runtime.types.old_versions.gw_house_summary_003 import GwHouseSummary003
 from sema.runtime.types.old_versions.layout_lite_011 import LayoutLite011
 from sema.runtime.types.old_versions.layout_lite_012 import LayoutLite012
 from sema.runtime.types.old_versions.layout_lite_013 import LayoutLite013
@@ -63,10 +63,10 @@ class GwHouseSummary002(SemaType):
             )
         return self
 
-    def upgrade(self) -> GwHouseSummary:
+    def upgrade(self) -> GwHouseSummary003:
         """
         Layout accepts layout.lite 014.
         """
         data = self.model_dump()
         data["version"] = "003"
-        return GwHouseSummary.model_validate(data)
+        return GwHouseSummary003.model_validate(data)

@@ -9,7 +9,7 @@
 
 metadata:
   registry_version: '1.0'
-  last_updated: '2026-12-03T19:05:00Z'
+  last_updated: '2026-12-03T19:40:00Z'
   maintainer: gridworks-energy
 formats:
   decimal.digit:
@@ -3895,13 +3895,34 @@ types:
           - ta.validation.state:000
           - utc.milliseconds
   gw.house.summary:
-    latest_version: '003'
+    latest_version: '004'
     owner: gridworks-energy
     versioning_strategy: literal
     description: 'One house as a dashboard login sees it: role, registry identity,
       current layout, operating status and the latest snapshot''s facts; reassembled
       per request, nothing about a person.'
     versions:
+      '004':
+        status: published
+        schema_url: https://schemas.electricity.works/types/gw.house.summary/004
+        created: '2026-12-03T19:40:00Z'
+        summary: Layout accepts layout.lite 015.
+        direct_dependencies:
+          structural:
+          - git.commit
+          - gw.commit.standing:000
+          - gw.dashboard.role:000
+          - gw.house.operating.status:000
+          - layout.lite:011
+          - layout.lite:012
+          - layout.lite:013
+          - layout.lite:014
+          - layout.lite:015
+          - left.right.dot
+          - spaceheat.name
+          - utc.iso8601.seconds
+          - utc.milliseconds
+          - uuid4.str
       '003':
         status: published
         schema_url: https://schemas.electricity.works/types/gw.house.summary/003
