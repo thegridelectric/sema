@@ -2823,7 +2823,6 @@ types:
     '000':
       enums: []
       formats:
-      - positive.float
       - positive.int
       types: []
       versionless_types: []
