@@ -438,6 +438,11 @@ types:
     versioning_strategy: literal
     versions:
       '000': definitions/types/gw.channel.noise.stats/000.yaml
+  gw.delivery.completeness:
+    latest_version: '000'
+    versioning_strategy: literal
+    versions:
+      '000': definitions/types/gw.delivery.completeness/000.yaml
   gw.command.interface:
     latest_version: '001'
     versioning_strategy: literal

@@ -661,3 +661,5 @@ types:
     '000': sha256:563b162f49a761b82c60f43f5a58cf30be103047a1bc9f9b641cda4c9d1efc0c
   residential.tou.tariff:
     '000': sha256:23bb2153cffd349b1fdb31f2036b1776bdeefda6fda6e8023115b6bcd5b1b0b2
+  gw.delivery.completeness:
+    '000': sha256:75f557efe366e3f0d4af77399bce2c5dbc67eb46c7d1ff22dc4a9bd72109fa94

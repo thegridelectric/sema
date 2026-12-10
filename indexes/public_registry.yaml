@@ -9,7 +9,7 @@
 
 metadata:
   registry_version: '1.0'
-  last_updated: '2026-12-11T13:30:00Z'
+  last_updated: '2026-12-12T19:15:00Z'
   maintainer: gridworks-energy
 formats:
   decimal.digit:
@@ -3617,6 +3617,25 @@ types:
           - non.empty.string
           - positive.int
           - spaceheat.name
+          - utc.milliseconds
+  gw.delivery.completeness:
+    latest_version: '000'
+    owner: gridworks-energy
+    versioning_strategy: literal
+    description: "Delivery completeness of one message type from a fleet of terminal\
+      \ assets to one sink over one window, as witnessed by a source: published and\
+      \ delivered counts, assets heard and assets with a miss, and the slowest delivery\
+      \ lag \u2014 the completeness and freshness record of the systems monitor."
+    versions:
+      '000':
+        schema_url: https://schemas.electricity.works/types/gw.delivery.completeness/000
+        created: '2026-12-10T02:30:00Z'
+        status: published
+        summary: Initial version.
+        direct_dependencies:
+          structural:
+          - left.right.dot
+          - non.negative.int
           - utc.milliseconds
   gw.command.interface:
     latest_version: '001'

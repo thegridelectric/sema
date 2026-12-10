@@ -701,6 +701,13 @@ types:
       "000":
         summary: "Initial version."
 
+  gw.delivery.completeness:
+    latest_version: "000"
+    versioning_strategy: "literal"
+    versions:
+      "000":
+        summary: "Initial version."
+
   gw.command.interface:
     latest_version: "001"
     versioning_strategy: "literal"

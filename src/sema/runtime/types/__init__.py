@@ -106,6 +106,7 @@ from sema.runtime.types.gw_channel_noise_stats import GwChannelNoiseStats
 from sema.runtime.types.gw_circulator import GwCirculator
 from sema.runtime.types.gw_command_interface import GwCommandInterface
 from sema.runtime.types.gw_command_transition import GwCommandTransition
+from sema.runtime.types.gw_delivery_completeness import GwDeliveryCompleteness
 from sema.runtime.types.gw_dispatch_ack import GwDispatchAck
 from sema.runtime.types.gw_dispatch_hold import GwDispatchHold
 from sema.runtime.types.gw_dispatch_nack import GwDispatchNack
@@ -370,6 +371,7 @@ __all__ = [
     "GwCirculator",
     "GwCommandInterface",
     "GwCommandTransition",
+    "GwDeliveryCompleteness",
     "GwDispatchAck",
     "GwDispatchHold",
     "GwDispatchNack",

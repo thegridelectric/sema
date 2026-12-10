@@ -1,0 +1,136 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "https://schemas.electricity.works/types/gw.delivery.completeness/000"
+
+title: "gw.delivery.completeness"
+type: object
+description: >
+  Delivery completeness of one message type from a fleet of terminal
+  assets to one sink over one window: how many messages a source
+  witnessed being published, how many of them the sink holds, how many
+  assets were heard and how many of those lost at least one message,
+  and how long the slowest delivery took. The window is bounded by the
+  time the source heard the messages, so an asset that was offline is
+  absent from every count and is checked when its stored messages
+  arrive. The record is counts only and is the same size at any fleet
+  size; which assets and which message ids were lost is forensics kept
+  by the source. The completeness and freshness record of the systems
+  monitor.
+
+properties:
+  Source:
+    $ref: "https://schemas.electricity.works/formats/left.right.dot"
+    description: >
+      The service that witnessed publication, as a service alias.
+
+  Sink:
+    $ref: "https://schemas.electricity.works/formats/left.right.dot"
+    description: >
+      The service whose store delivery is checked against, as a
+      service alias.
+
+  MessageTypeName:
+    $ref: "https://schemas.electricity.works/formats/left.right.dot"
+    description: >
+      The Sema word of the counted messages.
+
+  WindowStartUnixMs:
+    $ref: "https://schemas.electricity.works/formats/utc.milliseconds"
+
+  WindowEndUnixMs:
+    $ref: "https://schemas.electricity.works/formats/utc.milliseconds"
+
+  PublishedCount:
+    $ref: "https://schemas.electricity.works/formats/non.negative.int"
+    description: >
+      Messages the source heard in the window.
+
+  DeliveredCount:
+    $ref: "https://schemas.electricity.works/formats/non.negative.int"
+    description: >
+      Of the published messages, those the sink holds.
+
+  AssetCount:
+    $ref: "https://schemas.electricity.works/formats/non.negative.int"
+    description: >
+      Terminal assets the source heard from in the window.
+
+  MissingAssetCount:
+    $ref: "https://schemas.electricity.works/formats/non.negative.int"
+    description: >
+      Of the assets heard, those with at least one message the sink
+      does not hold.
+
+  MaxDeliveryLagS:
+    type: number
+    description: >
+      The longest interval in seconds from the source hearing a message
+      to the sink holding it, over the delivered messages. Zero when
+      DeliveredCount is zero.
+
+  CreatedMs:
+    $ref: "https://schemas.electricity.works/formats/utc.milliseconds"
+
+  TypeName:
+    const: "gw.delivery.completeness"
+
+  Version:
+    const: "000"
+
+required:
+  - Source
+  - Sink
+  - MessageTypeName
+  - WindowStartUnixMs
+  - WindowEndUnixMs
+  - PublishedCount
+  - DeliveredCount
+  - AssetCount
+  - MissingAssetCount
+  - MaxDeliveryLagS
+  - CreatedMs
+  - TypeName
+  - Version
+
+additionalProperties: false
+
+examples:
+  - |
+    {
+      "Source": "hw1.shovel",
+      "Sink": "hw1.isone.journal",
+      "MessageTypeName": "report.event",
+      "WindowStartUnixMs": 1765119600000,
+      "WindowEndUnixMs": 1765123200000,
+      "PublishedCount": 72,
+      "DeliveredCount": 54,
+      "AssetCount": 6,
+      "MissingAssetCount": 6,
+      "MaxDeliveryLagS": 14.2,
+      "CreatedMs": 1765123330000,
+      "TypeName": "gw.delivery.completeness",
+      "Version": "000"
+    }
+
+x-gridworks:
+  owner: "gridworks-energy"
+
+  axioms:
+    - number: 1
+      name: "WindowOrder"
+      statement: >
+        WindowEndUnixMs SHALL be greater than WindowStartUnixMs.
+    - number: 2
+      name: "Accounting"
+      statement: >
+        a. DeliveredCount SHALL be less than or equal to PublishedCount.
+        b. MissingAssetCount SHALL be less than or equal to AssetCount.
+        c. MissingAssetCount SHALL be zero if and only if DeliveredCount
+        equals PublishedCount.
+    - number: 3
+      name: "NonNegativeLag"
+      statement: >
+        MaxDeliveryLagS SHALL be greater than or equal to zero.
+    - number: 4
+      name: "DistinctEnds"
+      statement: >
+        Source and Sink SHALL differ.

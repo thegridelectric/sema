@@ -1322,6 +1322,15 @@ types:
       - non.empty.string
       types: []
       versionless_types: []
+  gw.delivery.completeness:
+    '000':
+      enums: []
+      formats:
+      - left.right.dot
+      - non.negative.int
+      - utc.milliseconds
+      types: []
+      versionless_types: []
   gw.dispatch.ack:
     '000':
       enums: []
