@@ -1106,6 +1106,16 @@ types:
       - uuid4.str
       types: []
       versionless_types: []
+  gregorian.holiday:
+    '000':
+      enums:
+      - day.of.week:000
+      formats:
+      - month.day
+      - month.number
+      - month.weekday.ordinal
+      types: []
+      versionless_types: []
   gridworks.event.comm.mqtt.connect:
     '001':
       enums: []
@@ -1681,6 +1691,100 @@ types:
       - spaceheat.telemetry.quantity.projection:000
       - spaceheat.telemetry.quantity.projection:001
       versionless_types: []
+    '004':
+      enums:
+      - change.relay.state:000
+      - day.of.week:000
+      - electric.utility:000
+      - gpm.from.hz.method:000
+      - gw.commit.standing:000
+      - gw.dashboard.role:000
+      - gw.dispatch.refusal.reason:000
+      - gw.standby.posture:000
+      - gw.top.state:000
+      - gw1.actor.class:009
+      - gw1.actor.class:011
+      - gw1.actor.class:014
+      - gw1.emission.method:000
+      - gw1.quantity:000
+      - gw1.quantity:003
+      - gw1.seasonal.storage.mode:000
+      - gw1.service.mode:000
+      - gw1.system.mode:000
+      - gw1.unit:000
+      - gw1.unit:003
+      - holiday.observance:000
+      - hz.calc.method:001
+      - relay.closed.or.open:000
+      - relay.wiring.config:000
+      - spaceheat.make.model:007
+      - spaceheat.telemetry.name:006
+      - spaceheat.telemetry.name:007
+      - spaceheat.unit:001
+      - ta.validation.state:000
+      - temp.calc.method:000
+      - tou.period:000
+      formats:
+      - git.commit
+      - handle.name
+      - hh.mm
+      - https.url
+      - iana.timezone.str
+      - iso.date
+      - left.right.dot
+      - month.day
+      - month.number
+      - month.weekday.ordinal
+      - non.empty.string
+      - positive.float
+      - positive.int
+      - positive.int.as.str
+      - sema.version
+      - spaceheat.name
+      - utc.iso8601.seconds
+      - utc.milliseconds
+      - utc.seconds
+      - uuid4.str
+      types:
+      - channel.config:000
+      - data.channel.gt:001
+      - data.channel.gt:002
+      - data.channel.gt:004
+      - derived.channel.gt:000
+      - derived.channel.gt:001
+      - derived.channel.gt:003
+      - gregorian.holiday:000
+      - gw.house.operating.status:000
+      - gw.state.machine:000
+      - gw.tou.tariff:000
+      - gw.tou.window:000
+      - gw1.tank.temp.calibration.map:000
+      - gw1.tank.temp.calibration:000
+      - gw1.unit.quantity.projection:001
+      - ha1.params:004
+      - ha1.params:005
+      - ha1.params:006
+      - i2c.multichannel.dt.relay.component.gt:002
+      - i2c.multichannel.dt.relay.component.gt:003
+      - layout.lite:011
+      - layout.lite:012
+      - layout.lite:013
+      - layout.lite:014
+      - layout.lite:015
+      - pico.flow.module.component.gt:000
+      - pico.tank.module.component.gt:011
+      - relay.actor.config:002
+      - residential.tou.tariff:000
+      - sim.pico.tank.module.component.gt:000
+      - spaceheat.node.gt:300
+      - spaceheat.node.gt:301
+      - spaceheat.node.gt:303
+      - spaceheat.telemetry.quantity.projection:000
+      - spaceheat.telemetry.quantity.projection:001
+      - tou.delivery.price:000
+      - tou.period.schedule:000
+      - tou.season:000
+      versionless_types: []
   gw.house0.family.params:
     '000':
       enums:
@@ -2133,15 +2237,23 @@ types:
     '000':
       enums:
       - day.of.week:000
+      - electric.utility:000
       - gw.market.product.name:001
       - gw.standby.posture:000
       - gw1.seasonal.storage.mode:000
       - gw1.service.mode:000
+      - holiday.observance:000
       - sieg.loop.strategy:000
+      - tou.period:000
       formats:
       - hh.mm
+      - https.url
       - iana.timezone.str
+      - iso.date
       - left.right.dot
+      - month.day
+      - month.number
+      - month.weekday.ordinal
       - non.negative.int
       - positive.float
       - positive.int
@@ -2151,13 +2263,17 @@ types:
       - cop.curve:001
       - flo.tuning.alice:000
       - flo.tuning.bruce:003
+      - gregorian.holiday:000
       - gw.dispatch.hold:000
       - gw.house0.family.params:000
       - gw.house0.no.sieg.family.params:000
       - gw.nolan.family.params:000
-      - gw.tou.tariff:000
       - gw.tou.window:000
       - heating.curve:000
+      - residential.tou.tariff:000
+      - tou.delivery.price:000
+      - tou.period.schedule:000
+      - tou.season:000
       - zero.ten.power.on:000
       versionless_types: []
   gw.opsgenie.alert:
@@ -3804,6 +3920,48 @@ types:
       - spaceheat.node.gt:303
       - spaceheat.telemetry.quantity.projection:001
       versionless_types: []
+    '015':
+      enums:
+      - day.of.week:000
+      - electric.utility:000
+      - gw1.actor.class:014
+      - gw1.emission.method:000
+      - gw1.quantity:003
+      - gw1.unit:003
+      - holiday.observance:000
+      - spaceheat.telemetry.name:007
+      - tou.period:000
+      formats:
+      - handle.name
+      - hh.mm
+      - https.url
+      - iana.timezone.str
+      - iso.date
+      - left.right.dot
+      - month.day
+      - month.number
+      - month.weekday.ordinal
+      - positive.float
+      - positive.int
+      - sema.version
+      - spaceheat.name
+      - utc.milliseconds
+      - utc.seconds
+      - uuid4.str
+      types:
+      - data.channel.gt:004
+      - derived.channel.gt:003
+      - gregorian.holiday:000
+      - gw.state.machine:000
+      - gw.tou.window:000
+      - gw1.unit.quantity.projection:001
+      - residential.tou.tariff:000
+      - spaceheat.node.gt:303
+      - spaceheat.telemetry.quantity.projection:001
+      - tou.delivery.price:000
+      - tou.period.schedule:000
+      - tou.season:000
+      versionless_types: []
   linear.one.dimensional.calibration:
     '000':
       enums: []
@@ -4257,6 +4415,30 @@ types:
       - fsm.full.report:001
       - machine.states:000
       - report:003
+      versionless_types: []
+  residential.tou.tariff:
+    '000':
+      enums:
+      - day.of.week:000
+      - electric.utility:000
+      - holiday.observance:000
+      - tou.period:000
+      formats:
+      - hh.mm
+      - https.url
+      - iana.timezone.str
+      - iso.date
+      - left.right.dot
+      - month.day
+      - month.number
+      - month.weekday.ordinal
+      - positive.float
+      types:
+      - gregorian.holiday:000
+      - gw.tou.window:000
+      - tou.delivery.price:000
+      - tou.period.schedule:000
+      - tou.season:000
       versionless_types: []
   scada.board.component.gt:
     '000':
@@ -4869,6 +5051,31 @@ types:
       - utc.milliseconds
       types:
       - ticklist.reed:101
+      versionless_types: []
+  tou.delivery.price:
+    '000':
+      enums:
+      - tou.period:000
+      formats:
+      - positive.float
+      types: []
+      versionless_types: []
+  tou.period.schedule:
+    '000':
+      enums:
+      - day.of.week:000
+      - tou.period:000
+      formats:
+      - hh.mm
+      types:
+      - gw.tou.window:000
+      versionless_types: []
+  tou.season:
+    '000':
+      enums: []
+      formats:
+      - month.day
+      types: []
       versionless_types: []
   weather:
     '000':

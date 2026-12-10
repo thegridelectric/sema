@@ -1,0 +1,12 @@
+    def upgrade(self) -> "{{ layout_lite_015_class_name }}":
+        """
+        - Tariff: now residential.tou.tariff 000 in place of gw.tou.tariff 000, the full delivery tariff with its windows, seasons, prices and holidays, so a reader prices any hour from the projection alone.
+        """
+        raise SemaType.upgrade_requires_context(
+            "{{ layout_lite_014_class_name }} cannot be upgraded to "
+            "{{ layout_lite_015_class_name }} without the running scada's context: "
+            "a gw.tou.tariff has only on-peak windows, and the seasons, prices, "
+            "holidays, effective date and source of a residential.tou.tariff "
+            "come from the scada's operational params, which a standalone "
+            "projection does not carry."
+        )

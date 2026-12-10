@@ -349,6 +349,11 @@ types:
     versioning_strategy: literal
     versions:
       '000': definitions/types/gpio.sensor.component.gt/000.yaml
+  gregorian.holiday:
+    latest_version: '000'
+    versioning_strategy: literal
+    versions:
+      '000': definitions/types/gregorian.holiday/000.yaml
   gridworks.ack:
     versioning_strategy: none
     schema: definitions/types/gridworks.ack.yaml
@@ -501,9 +506,10 @@ types:
     versions:
       '000': definitions/types/gw.house.operating.status/000.yaml
   gw.house.summary:
-    latest_version: '003'
+    latest_version: '004'
     versioning_strategy: literal
     versions:
+      '004': definitions/types/gw.house.summary/004.yaml
       '003': definitions/types/gw.house.summary/003.yaml
       '002': definitions/types/gw.house.summary/002.yaml
       '001': definitions/types/gw.house.summary/001.yaml
@@ -967,9 +973,10 @@ types:
     versions:
       '000': definitions/types/layout.bundle/000.yaml
   layout.lite:
-    latest_version: '014'
+    latest_version: '015'
     versioning_strategy: literal
     versions:
+      '015': definitions/types/layout.lite/015.yaml
       '014': definitions/types/layout.lite/014.yaml
       '013': definitions/types/layout.lite/013.yaml
       '012': definitions/types/layout.lite/012.yaml
@@ -1115,6 +1122,11 @@ types:
       '003': definitions/types/report.event/003.yaml
       '002': definitions/types/report.event/002.yaml
       '000': definitions/types/report.event/000.yaml
+  residential.tou.tariff:
+    latest_version: '000'
+    versioning_strategy: literal
+    versions:
+      '000': definitions/types/residential.tou.tariff/000.yaml
   scada.board.component.gt:
     latest_version: '000'
     versioning_strategy: literal
@@ -1294,6 +1306,21 @@ types:
     versioning_strategy: literal
     versions:
       '000': definitions/types/ticklist.reed.report/000.yaml
+  tou.delivery.price:
+    latest_version: '000'
+    versioning_strategy: literal
+    versions:
+      '000': definitions/types/tou.delivery.price/000.yaml
+  tou.period.schedule:
+    latest_version: '000'
+    versioning_strategy: literal
+    versions:
+      '000': definitions/types/tou.period.schedule/000.yaml
+  tou.season:
+    latest_version: '000'
+    versioning_strategy: literal
+    versions:
+      '000': definitions/types/tou.season/000.yaml
   weather:
     latest_version: '000'
     versioning_strategy: literal
@@ -1349,6 +1376,11 @@ enums:
   day.of.week:
     enum_type: literal
     schema: definitions/enums/day.of.week/000.yaml
+  electric.utility:
+    enum_type: versioned
+    latest_version: '000'
+    versions:
+      '000': definitions/enums/electric.utility/000.yaml
   fis.authorization.decision:
     enum_type: versioned
     latest_version: '000'
@@ -1523,6 +1555,11 @@ enums:
   heat.pump.control:
     enum_type: literal
     schema: definitions/enums/heat.pump.control/000.yaml
+  holiday.observance:
+    enum_type: versioned
+    latest_version: '000'
+    versions:
+      '000': definitions/enums/holiday.observance/000.yaml
   hp.loop.keep.send:
     enum_type: literal
     schema: definitions/enums/hp.loop.keep.send/000.yaml
@@ -1810,6 +1847,11 @@ enums:
     latest_version: '000'
     versions:
       '000': definitions/enums/thermostat.kind/000.yaml
+  tou.period:
+    enum_type: versioned
+    latest_version: '000'
+    versions:
+      '000': definitions/enums/tou.period/000.yaml
   turn.5v.on.off:
     enum_type: versioned
     latest_version: '000'
@@ -1866,11 +1908,16 @@ formats:
   handle.name: definitions/formats/handle.name.yaml
   hex.char: definitions/formats/hex.char.yaml
   hh.mm: definitions/formats/hh.mm.yaml
+  https.url: definitions/formats/https.url.yaml
   iana.timezone.str: definitions/formats/iana.timezone.str.yaml
+  iso.date: definitions/formats/iso.date.yaml
   left.right.dot: definitions/formats/left.right.dot.yaml
   lowercase.token: definitions/formats/lowercase.token.yaml
   mac.address: definitions/formats/mac.address.yaml
   market.slot.name: definitions/formats/market.slot.name.yaml
+  month.day: definitions/formats/month.day.yaml
+  month.number: definitions/formats/month.number.yaml
+  month.weekday.ordinal: definitions/formats/month.weekday.ordinal.yaml
   non.empty.string: definitions/formats/non.empty.string.yaml
   non.negative.int: definitions/formats/non.negative.int.yaml
   pascal.case: definitions/formats/pascal.case.yaml
