@@ -1,0 +1,9 @@
+    /// - Params: flo.params 004 joins the union; a 003 is lifted to 004
+    pub fn upgrade(&self) -> Result<{{ flo_rerun_request_002_class_name }}, SemaError> {
+        let mut data = self.to_dict();
+        if let {{ flo_rerun_request_001_class_name }}Params::{{ flo_params_003_class_name }}(params) = &self.params {
+            data.insert("Params".into(), Value::Object(params.upgrade()?.to_dict()));
+        }
+        data.insert("Version".into(), Value::from("002"));
+        {{ flo_rerun_request_002_class_name }}::from_dict(&Value::Object(data))
+    }

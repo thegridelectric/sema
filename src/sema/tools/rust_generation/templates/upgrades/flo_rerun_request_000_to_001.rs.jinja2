@@ -1,0 +1,9 @@
+    /// - Params: a flo.params 002 is lifted to 003, its unmet-load penalty off
+    pub fn upgrade(&self) -> Result<{{ flo_rerun_request_001_class_name }}, SemaError> {
+        let mut data = self.to_dict();
+        if let {{ flo_rerun_request_000_class_name }}Params::{{ flo_params_002_class_name }}(params) = &self.params {
+            data.insert("Params".into(), Value::Object(params.upgrade()?.to_dict()));
+        }
+        data.insert("Version".into(), Value::from("001"));
+        {{ flo_rerun_request_001_class_name }}::from_dict(&Value::Object(data))
+    }
