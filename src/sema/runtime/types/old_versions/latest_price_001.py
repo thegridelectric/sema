@@ -81,6 +81,10 @@ class LatestPrice001(SemaType):
     def upgrade(self) -> LatestPrice:
         """
         - PriceStage: add, assigned Final
+
+        - ScenarioName: add, the scenario record that sourced the values when the source is a scenario and not the world
+
+        - Axiom WorldHasNoScenario: add, a message whose FromGNodeAlias is in the w universe names no scenario
         """
         data = self.model_dump()
         data["price_stage"] = "Final"

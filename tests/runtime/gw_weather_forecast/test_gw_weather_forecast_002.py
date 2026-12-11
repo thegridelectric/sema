@@ -4,8 +4,10 @@ import pytest
 from pydantic import ValidationError
 
 from sema.runtime.codec import default_codec
-from sema.runtime.types.gw_weather_forecast import GwWeatherForecast
 from sema.runtime.types.old_versions.gw_weather_forecast_001 import GwWeatherForecast001
+from sema.runtime.types.old_versions.gw_weather_forecast_002 import (
+    GwWeatherForecast002 as GwWeatherForecast,
+)
 from tests.runtime.refusal import assert_refused, axioms, example, mutated
 
 EXAMPLE = example("gw.weather.forecast", "002")

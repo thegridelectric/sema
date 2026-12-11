@@ -9,7 +9,7 @@
 
 metadata:
   registry_version: '1.0'
-  last_updated: '2026-12-09T22:00:00Z'
+  last_updated: '2026-12-11T13:30:00Z'
   maintainer: gridworks-energy
 formats:
   decimal.digit:
@@ -4555,13 +4555,30 @@ types:
           - utc.seconds
           - uuid4.str
   gw.price.forecast:
-    latest_version: '000'
+    latest_version: '001'
     owner: gridworks-energy
     versioning_strategy: literal
     description: 'A forecast of one MarketMaker''s price for one market over a run
       of slots: for each slot, the price the MarketMaker is expected to publish in
       its latest.price.'
     versions:
+      '001':
+        schema_url: https://schemas.electricity.works/types/gw.price.forecast/001
+        created: '2026-12-11T13:30:00Z'
+        status: staging
+        summary: '- ScenarioName: add, the scenario record that sourced the values
+          when the source is a scenario and not the world
+
+          - Axiom WorldHasNoScenario: add, a message whose FromGNodeAlias is in the
+          w universe names no scenario'
+        direct_dependencies:
+          structural:
+          - gw.market.product.name:001
+          - left.right.dot
+          - market.price.unit:000
+          - utc.milliseconds
+          - utc.seconds
+          - uuid4.str
       '000':
         schema_url: https://schemas.electricity.works/types/gw.price.forecast/000
         created: '2026-11-13T14:30:00Z'
@@ -4733,13 +4750,26 @@ types:
         direct_dependencies:
           structural: []
   gw.weather.create.cmd:
-    latest_version: '002'
+    latest_version: '003'
     owner: gridworks-energy
     versioning_strategy: literal
     description: "Command to create one weather record (location, observed channel,\
       \ forecast channel, bundle, or seasonal template) \u2014 the human minting act;\
       \ the service inserts, broadcasts once, and replies ack or nack."
     versions:
+      '003':
+        schema_url: https://schemas.electricity.works/types/gw.weather.create.cmd/003
+        created: '2026-12-11T13:30:00Z'
+        status: staging
+        summary: '- Record: gw.weather.station.gt 000 -> 001'
+        direct_dependencies:
+          structural:
+          - gw.weather.channel.gt:002
+          - gw.weather.forecast.bundle.gt:002
+          - gw.weather.forecast.channel.gt:000
+          - gw.weather.location.gt:001
+          - gw.weather.seasonal.template.gt:000
+          - gw.weather.station.gt:001
       '002':
         schema_url: https://schemas.electricity.works/types/gw.weather.create.cmd/002
         created: '2026-10-18T15:30:00Z'
@@ -4780,13 +4810,26 @@ types:
           - gw.weather.forecast.channel.gt:000
           - gw.weather.location.gt:000
   gw.weather.forecast:
-    latest_version: '002'
+    latest_version: '003'
     owner: gridworks-energy
     versioning_strategy: literal
     description: Weather series over a shared slice grid for a location, emitted per
       bundle by the GridWorks weather forecast service for flexible-load optimization;
       the bundle declares which series, each with its own fidelity.
     versions:
+      '003':
+        schema_url: https://schemas.electricity.works/types/gw.weather.forecast/003
+        created: '2026-12-11T13:30:00Z'
+        status: staging
+        summary: '- ScenarioName: add, the scenario record that sourced the values
+          when the source is a scenario and not the world'
+        direct_dependencies:
+          structural:
+          - gw.weather.forecast.series:000
+          - left.right.dot
+          - utc.iso8601.seconds
+          - utc.milliseconds
+          - uuid4.str
       '002':
         schema_url: https://schemas.electricity.works/types/gw.weather.forecast/002
         created: '2026-11-01T15:50:00Z'
@@ -4963,12 +5006,24 @@ types:
           - non.empty.string
           - uuid4.str
   gw.weather.observation:
-    latest_version: '001'
+    latest_version: '002'
     owner: gridworks-energy
     versioning_strategy: literal
     description: 'One station observation: the readings one station took at ObservationTime,
       one per observed channel it reported; Interpolated marks gap-recovery fill.'
     versions:
+      '002':
+        schema_url: https://schemas.electricity.works/types/gw.weather.observation/002
+        created: '2026-12-11T13:30:00Z'
+        status: staging
+        summary: '- ScenarioName: add, the scenario record that sourced the values
+          when the source is a scenario and not the world'
+        direct_dependencies:
+          structural:
+          - gw.weather.observation.reading:000
+          - left.right.dot
+          - lowercase.token
+          - utc.iso8601.seconds
       '001':
         schema_url: https://schemas.electricity.works/types/gw.weather.observation/001
         created: '2026-10-18T15:30:00Z'
@@ -5024,12 +5079,25 @@ types:
           - utc.iso8601.seconds
           - uuid4.str
   gw.weather.station.gt:
-    latest_version: '000'
+    latest_version: '001'
     owner: gridworks-energy
     versioning_strategy: literal
     description: 'An observing instrument, the identity behind observed weather series:
       its alias, coordinates and the network identifiers that key it in external systems.'
     versions:
+      '001':
+        schema_url: https://schemas.electricity.works/types/gw.weather.station.gt/001
+        created: '2026-12-11T13:30:00Z'
+        status: staging
+        summary: '- Method, SourceLocator: add, how the station''s observations are
+          acquired'
+        direct_dependencies:
+          structural:
+          - left.right.dot
+          - lowercase.token
+          - non.empty.string
+          - utc.iso8601.seconds
+          - uuid4.str
       '000':
         schema_url: https://schemas.electricity.works/types/gw.weather.station.gt/000
         created: '2026-10-18T15:30:00Z'
@@ -6129,9 +6197,15 @@ types:
     versions:
       '002':
         schema_url: https://schemas.electricity.works/types/latest.price/002
-        created: '2026-11-15T16:50:00Z'
+        created: '2026-12-11T13:30:00Z'
         status: staging
-        summary: '- PriceStage: add, assigned Final'
+        summary: '- PriceStage: add, assigned Final
+
+          - ScenarioName: add, the scenario record that sourced the values when the
+          source is a scenario and not the world
+
+          - Axiom WorldHasNoScenario: add, a message whose FromGNodeAlias is in the
+          w universe names no scenario'
         direct_dependencies:
           structural:
           - left.right.dot

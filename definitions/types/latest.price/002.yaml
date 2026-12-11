@@ -7,6 +7,8 @@ description: >
   The price of one market slot at one stage, published by the
   MarketMaker that runs the slot's market. It is the full price a bidder
   faces at the maker's node, stated with the named parts it divides into.
+  A price sourced from a scenario rather than the world names the
+  scenario.
 
 properties:
 
@@ -14,6 +16,16 @@ properties:
     $ref: "https://schemas.electricity.works/formats/left.right.dot"
     description: >
       GNode alias of the node publishing this price.
+
+  ScenarioName:
+    $ref: "https://schemas.electricity.works/formats/left.right.dot"
+    description: >
+      Name of the scenario record, one window of prices and weather
+      recorded from the world or authored, that sourced this price,
+      when the MarketMaker read a scenario and not the world. A reader of
+      the archive tells a replayed or invented week from a live one by
+      this field alone; the universe segment of an alias does not say
+      it, since a development universe may replay real data.
 
   PriceX1000:
     type: integer
@@ -86,6 +98,7 @@ examples:
   - |
     {
       "FromGNodeAlias": "hw1.isone.me.versant.keene",
+      "ScenarioName": "keene.thanksgiving.2026",
       "PriceX1000": 628052,
       "PriceUnit": "USDPerMWh",
       "MarketSlotName": "e.rt60gate5.hw1.isone.me.versant.keene.1794412800",
@@ -145,6 +158,11 @@ x-gridworks:
         be present.
         b. If Components has no component named Delivery, TariffAlias SHALL
         be absent.
+    - number: 4
+      name: "WorldHasNoScenario"
+      statement: >
+        If the first segment of FromGNodeAlias is w, ScenarioName SHALL be
+        absent: a message from the world names no scenario.
 
   extended_description: >
     latest.price announces the price of one market slot. A MarketMaker

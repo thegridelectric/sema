@@ -1,0 +1,7 @@
+    def upgrade(self) -> {{ gw_weather_station_gt_001_class_name }}:
+        """
+        - Method, SourceLocator: add, how the station's observations are acquired
+        """
+        data = self.model_dump()
+        data["version"] = "001"
+        return {{ gw_weather_station_gt_001_class_name }}.model_validate(data)

@@ -1,0 +1,7 @@
+    def upgrade(self) -> {{ gw_weather_forecast_003_class_name }}:
+        """
+        - ScenarioName: add, the scenario record that sourced the values when the source is a scenario and not the world
+        """
+        data = self.model_dump()
+        data["version"] = "003"
+        return {{ gw_weather_forecast_003_class_name }}.model_validate(data)

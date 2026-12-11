@@ -2319,6 +2319,17 @@ types:
       - uuid4.str
       types: []
       versionless_types: []
+    '001':
+      enums:
+      - gw.market.product.name:001
+      - market.price.unit:000
+      formats:
+      - left.right.dot
+      - utc.milliseconds
+      - utc.seconds
+      - uuid4.str
+      types: []
+      versionless_types: []
   gw.readings:
     '000':
       enums:
@@ -2560,6 +2571,28 @@ types:
       - gw.weather.seasonal.template.gt:000
       - gw.weather.station.gt:000
       versionless_types: []
+    '003':
+      enums:
+      - gw1.quantity:003
+      - gw1.unit:003
+      formats:
+      - iana.timezone.str
+      - left.right.dot
+      - lowercase.token
+      - non.empty.string
+      - non.negative.int
+      - positive.int
+      - utc.iso8601.seconds
+      - uuid4.str
+      types:
+      - gw.weather.channel.gt:002
+      - gw.weather.forecast.binding:000
+      - gw.weather.forecast.bundle.gt:002
+      - gw.weather.forecast.channel.gt:000
+      - gw.weather.location.gt:001
+      - gw.weather.seasonal.template.gt:000
+      - gw.weather.station.gt:001
+      versionless_types: []
   gw.weather.forecast:
     '000':
       enums:
@@ -2582,6 +2615,18 @@ types:
       - gw.weather.forecast.series:000
       versionless_types: []
     '002':
+      enums:
+      - gw.weather.forecast.fidelity:000
+      - gw1.quantity:003
+      formats:
+      - left.right.dot
+      - utc.iso8601.seconds
+      - utc.milliseconds
+      - uuid4.str
+      types:
+      - gw.weather.forecast.series:000
+      versionless_types: []
+    '003':
       enums:
       - gw.weather.forecast.fidelity:000
       - gw1.quantity:003
@@ -2714,6 +2759,16 @@ types:
       types:
       - gw.weather.observation.reading:000
       versionless_types: []
+    '002':
+      enums:
+      - gw1.quantity:003
+      formats:
+      - left.right.dot
+      - lowercase.token
+      - utc.iso8601.seconds
+      types:
+      - gw.weather.observation.reading:000
+      versionless_types: []
   gw.weather.observation.reading:
     '000':
       enums:
@@ -2735,6 +2790,16 @@ types:
     '000':
       enums: []
       formats:
+      - lowercase.token
+      - non.empty.string
+      - utc.iso8601.seconds
+      - uuid4.str
+      types: []
+      versionless_types: []
+    '001':
+      enums: []
+      formats:
+      - left.right.dot
       - lowercase.token
       - non.empty.string
       - utc.iso8601.seconds

@@ -1,6 +1,7 @@
 from typing import Literal
 from pydantic import StrictInt, model_validator
 from sema.runtime.base import SemaType
+from sema.runtime.property_format import LeftRightDot
 from sema.runtime.property_format import LowercaseToken
 from sema.runtime.property_format import NonEmptyString
 from sema.runtime.property_format import UUID4Str
@@ -8,7 +9,7 @@ from sema.runtime.property_format import UtcIso8601Seconds
 
 
 class GwWeatherStationGt(SemaType):
-    """Sema: https://schemas.electricity.works/types/gw.weather.station.gt/000"""
+    """Sema: https://schemas.electricity.works/types/gw.weather.station.gt/001"""
 
     alias: LowercaseToken
     display_name: NonEmptyString
@@ -17,10 +18,12 @@ class GwWeatherStationGt(SemaType):
     icao_id: NonEmptyString | None = None
     ghcn_id: NonEmptyString | None = None
     wunderground_id: NonEmptyString | None = None
+    method: LeftRightDot | None = None
+    source_locator: NonEmptyString | None = None
     start: UtcIso8601Seconds
     id: UUID4Str
     type_name: Literal["gw.weather.station.gt"] = "gw.weather.station.gt"
-    version: Literal["000"] = "000"
+    version: Literal["001"] = "001"
 
     @model_validator(mode="after")
     def check_axiom_1(self) -> "GwWeatherStationGt":

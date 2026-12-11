@@ -10,10 +10,11 @@ from sema.runtime.property_format import UUID4Str
 
 
 class GwPriceForecast(SemaType):
-    """Sema: https://schemas.electricity.works/types/gw.price.forecast/000"""
+    """Sema: https://schemas.electricity.works/types/gw.price.forecast/001"""
 
     from_g_node_alias: LeftRightDot
     market_maker_alias: LeftRightDot
+    scenario_name: LeftRightDot | None = None
     product_name: GwMarketProductName
     forecast_uid: UUID4Str
     created_ms: UTCMilliseconds
@@ -21,7 +22,7 @@ class GwPriceForecast(SemaType):
     price_unit: MarketPriceUnit
     price_x1000_list: list[StrictInt]
     type_name: Literal["gw.price.forecast"] = "gw.price.forecast"
-    version: Literal["000"] = "000"
+    version: Literal["001"] = "001"
 
     @model_validator(mode="after")
     def check_axiom_1(self) -> "GwPriceForecast":
@@ -62,5 +63,23 @@ class GwPriceForecast(SemaType):
             raise ValueError(
                 "Axiom 2 (OnePricePerSlot) failed: PriceX1000List has "
                 f"{prices} values for {slots} slots."
+            )
+        return self
+
+    @model_validator(mode="after")
+    def check_axiom_3(self) -> "GwPriceForecast":
+        """
+        Axiom 3: WorldHasNoScenario
+        If the first segment of FromGNodeAlias is w, ScenarioName SHALL be absent: a
+        message from the world names no scenario.
+        """
+        if (
+            self.from_g_node_alias.split(".")[0] == "w"
+            and self.scenario_name is not None
+        ):
+            raise ValueError(
+                "Axiom 3 (WorldHasNoScenario) failed: FromGNodeAlias "
+                f"{self.from_g_node_alias!r} is in the world, so ScenarioName "
+                f"{self.scenario_name!r} must be absent."
             )
         return self

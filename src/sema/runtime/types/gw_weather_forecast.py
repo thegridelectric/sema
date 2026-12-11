@@ -9,15 +9,16 @@ from sema.runtime.types.gw_weather_forecast_series import GwWeatherForecastSerie
 
 
 class GwWeatherForecast(SemaType):
-    """Sema: https://schemas.electricity.works/types/gw.weather.forecast/002"""
+    """Sema: https://schemas.electricity.works/types/gw.weather.forecast/003"""
 
     forecast_uid: UUID4Str
     bundle_name: LeftRightDot
+    scenario_name: LeftRightDot | None = None
     message_created_ms: UTCMilliseconds
     first_slice_start: UtcIso8601Seconds
     series_list: list[GwWeatherForecastSeries]
     type_name: Literal["gw.weather.forecast"] = "gw.weather.forecast"
-    version: Literal["002"] = "002"
+    version: Literal["003"] = "003"
 
     @model_validator(mode="after")
     def check_axiom_1(self) -> "GwWeatherForecast":

@@ -596,9 +596,10 @@ types:
     versions:
       '000': definitions/types/gw.stopgap.price.forecast/000.yaml
   gw.price.forecast:
-    latest_version: '000'
+    latest_version: '001'
     versioning_strategy: literal
     versions:
+      '001': definitions/types/gw.price.forecast/001.yaml
       '000': definitions/types/gw.price.forecast/000.yaml
   gw.tou.tariff:
     latest_version: '000'
@@ -638,16 +639,18 @@ types:
     versions:
       '000': definitions/types/gw.weather.cmd.nack/000.yaml
   gw.weather.create.cmd:
-    latest_version: '002'
+    latest_version: '003'
     versioning_strategy: literal
     versions:
+      '003': definitions/types/gw.weather.create.cmd/003.yaml
       '002': definitions/types/gw.weather.create.cmd/002.yaml
       '001': definitions/types/gw.weather.create.cmd/001.yaml
       '000': definitions/types/gw.weather.create.cmd/000.yaml
   gw.weather.forecast:
-    latest_version: '002'
+    latest_version: '003'
     versioning_strategy: literal
     versions:
+      '003': definitions/types/gw.weather.forecast/003.yaml
       '002': definitions/types/gw.weather.forecast/002.yaml
       '001': definitions/types/gw.weather.forecast/001.yaml
       '000': definitions/types/gw.weather.forecast/000.yaml
@@ -680,9 +683,10 @@ types:
       '001': definitions/types/gw.weather.location.gt/001.yaml
       '000': definitions/types/gw.weather.location.gt/000.yaml
   gw.weather.observation:
-    latest_version: '001'
+    latest_version: '002'
     versioning_strategy: literal
     versions:
+      '002': definitions/types/gw.weather.observation/002.yaml
       '001': definitions/types/gw.weather.observation/001.yaml
       '000': definitions/types/gw.weather.observation/000.yaml
   gw.weather.observation.reading:
@@ -696,9 +700,10 @@ types:
     versions:
       '000': definitions/types/gw.weather.seasonal.template.gt/000.yaml
   gw.weather.station.gt:
-    latest_version: '000'
+    latest_version: '001'
     versioning_strategy: literal
     versions:
+      '001': definitions/types/gw.weather.station.gt/001.yaml
       '000': definitions/types/gw.weather.station.gt/000.yaml
   gw0.required.energy.layered:
     latest_version: '000'

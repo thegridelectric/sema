@@ -1,6 +1,7 @@
 from typing import Literal
 from pydantic import model_validator
 from sema.runtime.base import SemaType
+from sema.runtime.property_format import LeftRightDot
 from sema.runtime.property_format import LowercaseToken
 from sema.runtime.property_format import UtcIso8601Seconds
 from sema.runtime.types.gw_weather_observation_reading import (
@@ -9,14 +10,15 @@ from sema.runtime.types.gw_weather_observation_reading import (
 
 
 class GwWeatherObservation(SemaType):
-    """Sema: https://schemas.electricity.works/types/gw.weather.observation/001"""
+    """Sema: https://schemas.electricity.works/types/gw.weather.observation/002"""
 
     station_alias: LowercaseToken
+    scenario_name: LeftRightDot | None = None
     observation_time: UtcIso8601Seconds
     interpolated: bool
     reading_list: list[GwWeatherObservationReading]
     type_name: Literal["gw.weather.observation"] = "gw.weather.observation"
-    version: Literal["001"] = "001"
+    version: Literal["002"] = "002"
 
     @model_validator(mode="after")
     def check_axiom_1(self) -> "GwWeatherObservation":

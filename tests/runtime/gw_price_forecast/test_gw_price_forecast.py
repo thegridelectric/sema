@@ -2,7 +2,9 @@
 slot, proved by mutation of the example."""
 
 from sema.runtime.codec import default_codec
-from sema.runtime.types.gw_price_forecast import GwPriceForecast
+from sema.runtime.types.old_versions.gw_price_forecast_000 import (
+    GwPriceForecast000 as GwPriceForecast,
+)
 from tests.runtime.refusal import assert_refused, axioms, example, mutated
 
 EXAMPLE = example("gw.price.forecast", "000")

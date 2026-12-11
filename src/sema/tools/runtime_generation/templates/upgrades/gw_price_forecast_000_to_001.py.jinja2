@@ -1,0 +1,9 @@
+    def upgrade(self) -> {{ gw_price_forecast_001_class_name }}:
+        """
+        - ScenarioName: add, the scenario record that sourced the values when the source is a scenario and not the world
+
+        - Axiom WorldHasNoScenario: add, a message whose FromGNodeAlias is in the w universe names no scenario
+        """
+        data = self.model_dump()
+        data["version"] = "001"
+        return {{ gw_price_forecast_001_class_name }}.model_validate(data)

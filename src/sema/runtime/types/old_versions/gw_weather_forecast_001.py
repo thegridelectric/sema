@@ -4,8 +4,8 @@ from sema.runtime.base import SemaType
 from sema.runtime.property_format import LeftRightDot
 from sema.runtime.property_format import UTCMilliseconds
 from sema.runtime.property_format import UtcIso8601Seconds
-from sema.runtime.types.gw_weather_forecast import GwWeatherForecast
 from sema.runtime.types.gw_weather_forecast_series import GwWeatherForecastSeries
+from sema.runtime.types.old_versions.gw_weather_forecast_002 import GwWeatherForecast002
 
 
 class GwWeatherForecast001(SemaType):
@@ -72,13 +72,13 @@ class GwWeatherForecast001(SemaType):
             )
         return self
 
-    def upgrade(self) -> GwWeatherForecast:
+    def upgrade(self) -> GwWeatherForecast002:
         """
         - ForecastUid: add (uuid4.str, required), the forecast's identity minted by the service before the send
         """
         raise SemaType.upgrade_requires_context(
             "GwWeatherForecast001 cannot be upgraded to "
-            "GwWeatherForecast without context: v002 requires "
+            "GwWeatherForecast002 without context: v002 requires "
             "ForecastUid, which only the emitting service mints; it SHALL NOT be "
             "fabricated."
         )

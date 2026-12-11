@@ -25,7 +25,12 @@ def component(name: str, price_x1000: int) -> dict:
 
 
 def test_every_axiom_has_a_mutation() -> None:
-    assert axioms("latest.price", "002") == {1: ["a", "b"], 2: [], 3: ["a", "b"]}
+    assert axioms("latest.price", "002") == {
+        1: ["a", "b"],
+        2: [],
+        3: ["a", "b"],
+        4: [],
+    }
 
 
 def test_example_round_trips() -> None:

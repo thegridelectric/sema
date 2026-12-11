@@ -14,6 +14,7 @@ class LatestPrice(SemaType):
     """Sema: https://schemas.electricity.works/types/latest.price/002"""
 
     from_g_node_alias: LeftRightDot
+    scenario_name: LeftRightDot | None = None
     price_x1000: StrictInt
     price_unit: MarketPriceUnit
     market_slot_name: MarketSlotName
@@ -76,5 +77,23 @@ class LatestPrice(SemaType):
             raise ValueError(
                 "Axiom 3 (TariffWithDelivery, clause b) failed: TariffAlias "
                 f"{self.tariff_alias!r} is given with no Delivery component."
+            )
+        return self
+
+    @model_validator(mode="after")
+    def check_axiom_4(self) -> "LatestPrice":
+        """
+        Axiom 4: WorldHasNoScenario
+        If the first segment of FromGNodeAlias is w, ScenarioName SHALL be absent: a
+        message from the world names no scenario.
+        """
+        if (
+            self.from_g_node_alias.split(".")[0] == "w"
+            and self.scenario_name is not None
+        ):
+            raise ValueError(
+                "Axiom 4 (WorldHasNoScenario) failed: FromGNodeAlias "
+                f"{self.from_g_node_alias!r} is in the world, so ScenarioName "
+                f"{self.scenario_name!r} must be absent."
             )
         return self

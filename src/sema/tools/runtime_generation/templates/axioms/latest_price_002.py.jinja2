@@ -51,3 +51,18 @@
                 f"{self.tariff_alias!r} is given with no Delivery component."
             )
         return self
+
+    @model_validator(mode="after")
+    def check_axiom_4(self) -> "{{ latest_price_002_class_name }}":
+        """
+        Axiom 4: WorldHasNoScenario
+        If the first segment of FromGNodeAlias is w, ScenarioName SHALL be absent: a
+        message from the world names no scenario.
+        """
+        if self.from_g_node_alias.split(".")[0] == "w" and self.scenario_name is not None:
+            raise ValueError(
+                "Axiom 4 (WorldHasNoScenario) failed: FromGNodeAlias "
+                f"{self.from_g_node_alias!r} is in the world, so ScenarioName "
+                f"{self.scenario_name!r} must be absent."
+            )
+        return self

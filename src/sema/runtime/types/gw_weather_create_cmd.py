@@ -11,7 +11,7 @@ from sema.runtime.types.gw_weather_station_gt import GwWeatherStationGt
 
 
 class GwWeatherCreateCmd(SemaType):
-    """Sema: https://schemas.electricity.works/types/gw.weather.create.cmd/002"""
+    """Sema: https://schemas.electricity.works/types/gw.weather.create.cmd/003"""
 
     record: (
         GwWeatherChannelGt
@@ -23,4 +23,4 @@ class GwWeatherCreateCmd(SemaType):
     )
     proof: str | None = None
     type_name: Literal["gw.weather.create.cmd"] = "gw.weather.create.cmd"
-    version: Literal["002"] = "002"
+    version: Literal["003"] = "003"

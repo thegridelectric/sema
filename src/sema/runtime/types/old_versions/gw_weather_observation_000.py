@@ -3,7 +3,9 @@ from pydantic import StrictInt, model_validator
 from sema.runtime.base import SemaType
 from sema.runtime.property_format import LeftRightDot
 from sema.runtime.property_format import UtcIso8601Seconds
-from sema.runtime.types.gw_weather_observation import GwWeatherObservation
+from sema.runtime.types.old_versions.gw_weather_observation_001 import (
+    GwWeatherObservation001,
+)
 
 
 class GwWeatherObservation000(SemaType):
@@ -51,14 +53,14 @@ class GwWeatherObservation000(SemaType):
                 )
         return self
 
-    def upgrade(self) -> GwWeatherObservation:
+    def upgrade(self) -> GwWeatherObservation001:
         """
         - LocationAlias, TempChannelName, TempValue, WindSpeedChannelName, WindSpeedValue: removed
         - StationAlias: add; ReadingList: add (gw.weather.observation.reading 000, one per reported channel)
         """
         raise SemaType.upgrade_requires_context(
             "GwWeatherObservation000 cannot be upgraded to "
-            "GwWeatherObservation without context: v001 names "
+            "GwWeatherObservation001 without context: v001 names "
             "the station that took the readings, which the old message does not "
             "say and SHALL NOT be guessed."
         )
