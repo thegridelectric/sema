@@ -1,0 +1,7 @@
+    def upgrade(self) -> {{ i2c_write_reg_001_class_name }}:
+        """Optional MuxName and MuxChannel name the mux branch the device sits
+        behind; the bus actor selects the channel and writes inside one message
+        handling (axiom 3 MuxPairing)."""
+        data = self.model_dump()
+        data["version"] = "001"
+        return {{ i2c_write_reg_001_class_name }}.model_validate(data)

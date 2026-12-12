@@ -45,6 +45,8 @@ enums:
   change.relay.pin: sha256:9917b91acdb9edbe686feb6dc6b4b1f0391cd054bbe6f2498a6b320ee59bc2cd
   change.relay.state: sha256:b1e51227bc8f0408e1707da1e232b607f9a297f13e12e4e0f8fa0a9ab3251841
   day.of.week: sha256:fa3fa3731be58b764c3601c66226de720bb8775e8df367b3f43326a12f6b439b
+  electric.utility:
+    '000': sha256:768a98e891b88d533494072f900faf620c013037c5bbeae828f90a844d70ae67
   fis.authorization.decision:
     '000': sha256:1b659fa4e9cbdf5ce5f5662ba078e94bce8cd0b48ec423207c1e8bbf63288f7c
   fis.authorization.reason:
@@ -146,6 +148,8 @@ enums:
     '000': sha256:fed602ab97463c3b9e539e62ad460c34bf7be243102b78706503afcc4cff2e32
   heat.pump.control: sha256:1d02578b6b77a79e9241c1b4e1ca1350bf7fd431ab83c1706bfe5945ed21230c
   heatcall.source: sha256:ebcfcba38a9a0c299e2f68f87a4e3aeb6c4aa109dfd2b82f4dacee951212340b
+  holiday.observance:
+    '000': sha256:8094bcafc3d820009324c30209cef4ef3c8cbce51f63986a703d1767aa085f49
   hp.boss.state:
     '000': sha256:7c83f2c40c71bd2e4b01e2ccd87febf3f77934247e14e26f0a7f342330f5a072
   hp.loop.keep.send: sha256:835dc741d516b1e9f1c9e0263b6e42808215ff0fd883834d10ff87d353efbd9b
@@ -199,17 +203,13 @@ enums:
     '000': sha256:7fbbe96982138a6708c706e27fff7a37646cabe8577092f06fa03b6c5bc83df4
   temp.calc.method:
     '000': sha256:d2062d94e196d585c3c3f7ad60ca8165b1980b0a2d5a2f1cf5039d303d179817
+  tou.period:
+    '000': sha256:aa7017fe7ce2a9216b82945915203d80b9e85b8ddfd28e931edcf1a280ce5e1c
   turn.5v.on.off:
     '000': sha256:f75f5eed7fadc0f59bbe2eab98a46fb1ce7180800c0b6149f8cb0ccd3d7c216b
   turn.hp.on.off: sha256:e2e8cea2c30509358ef0713a41dd4fd3168ed705856f0ea8ff6ed0a82edd5b8d
   valve.open.or.closed: sha256:6d597f8c42190e1f2b71ae13ec9931607986a360c822e0cd88b000f77a9fa76e
   zone.call.source: sha256:3f0ad484d9f528de60e235ff6a773e9e8ed0e4a00818c7e117cde1d74512d067
-  electric.utility:
-    '000': sha256:768a98e891b88d533494072f900faf620c013037c5bbeae828f90a844d70ae67
-  tou.period:
-    '000': sha256:aa7017fe7ce2a9216b82945915203d80b9e85b8ddfd28e931edcf1a280ce5e1c
-  holiday.observance:
-    '000': sha256:8094bcafc3d820009324c30209cef4ef3c8cbce51f63986a703d1767aa085f49
 types:
   analog.dispatch:
     '000': sha256:c8b3a6e411bd7e612fcaf1d824f0707c312eebb8d4092382ca98d1adf1b5e4f1
@@ -341,6 +341,8 @@ types:
     '002': sha256:de6f3e53d02c075758457c9f89c9c426a133ed44b8a00318f4ff91d6c8ac9855
   glitch:
     '000': sha256:b7f1edde383c035e9cc2ea16fe30d91652e2de28ecc7f94c25b62a1aa045477a
+  gregorian.holiday:
+    '000': sha256:05b75526379c115fbd11477aea04933e265a687c6947755d5a6eef0d892e8757
   gridworks.ack: sha256:75ef891128872befe952aa946f7c7833715b7174fdd9a05346209c6fdf03fa9b
   gridworks.event.comm.mqtt.connect:
     '001': sha256:6aac6fddae31daf14b1720adb614bf8f135f32e3cedde212106750160a34dc89
@@ -378,6 +380,8 @@ types:
     '001': sha256:bacff14874d9f7b03a6baa6a2dfbe15898d973092f5227487c3fcf7c10b60436
   gw.command.transition:
     '000': sha256:3e6334ffe6b55f0c9115c8f08eb78e373b81b29c507317fb8ea689d149f966e3
+  gw.delivery.completeness:
+    '000': sha256:75f557efe366e3f0d4af77399bce2c5dbc67eb46c7d1ff22dc4a9bd72109fa94
   gw.dispatch.ack:
     '000': sha256:d6e3d243462366c103f20becc98912922b91f454044a046ff19a04c07fdd35ac
   gw.dispatch.nack:
@@ -492,6 +496,8 @@ types:
     '003': sha256:325e2e2ec459fc720f400e940d29a636200c3babc071d972f35c5f4ef2d3f337
   i2c.read.bit:
     '000': sha256:13f580d1527f0c9a1e560608fc2897012d53de937d103576cef26bf584ca9b76
+  i2c.read.bytes:
+    '000': sha256:c47f4f9b0a2c4abef8506436b32257f1218d676c19ab5eaaf5822fdb029560a8
   i2c.read.reg:
     '000': sha256:43ffd6940f9778d4e7293d14ce25c7ae3659e8a4d8e85fb7ae4a48f6950142ac
   i2c.reg.address:
@@ -504,6 +510,7 @@ types:
     '000': sha256:8ea999c65754464d7d71cda87abb8eab41f9ef09bc792dcc6a7cdcb3657cc5ed
   i2c.write.reg:
     '000': sha256:a25943e29a8ce24e50232d949415bfda7f5f6d30c3b9541f750f81bd8efc2804
+    '001': sha256:6ab9386e729ec4ab012f5b76e5edeaf8092e722d05af97e713b90049cb9af81a
   keyparam.change.log:
     '000': sha256:9dd996221cd074d001df2a069bdab3e46a3ad6fdc37a2a9feea5475b6b626cf8
   latest.price:
@@ -577,6 +584,8 @@ types:
     '002': sha256:e5014c22fb91c7ccf2d5b94ab8123af710b3a5bcf407cfaa02d35830f96ed61a
     '003': sha256:e6a0bdc7a28a4c3a9e5bc56fdd00a2e5d06b0961097bd69ded8ed2182423db67
     '004': sha256:6e0b97cc556a92c8bdca9b7eacd062aa06b410449204a5c5b841df7055418e48
+  residential.tou.tariff:
+    '000': sha256:23bb2153cffd349b1fdb31f2036b1776bdeefda6fda6e8023115b6bcd5b1b0b2
   scada.control.capabilities:
     '000': sha256:7c92095d5d784185be98d4161de8a8460e845b87a12d7e648bc43715e9fc4287
     '001': sha256:03381ac1020279e4ddcc74856d5a4fd13e1ee6a9bfb098582ec7be3cd8d0747e
@@ -647,19 +656,13 @@ types:
     '101': sha256:46b2db1ab5a3b3c156b12e3f54e65ddd277c01ed93d9201d9e6a854f17042f05
   ticklist.reed.report:
     '000': sha256:df6601a9e10280c23bbc79b968da43f0ec793c56c96bec4f2bd9e1b11b658535
+  tou.delivery.price:
+    '000': sha256:563b162f49a761b82c60f43f5a58cf30be103047a1bc9f9b641cda4c9d1efc0c
+  tou.period.schedule:
+    '000': sha256:55f7f8aeda8de3057767ee437836eaa5a8e92c00cf5127955bf576c7e64b470d
+  tou.season:
+    '000': sha256:3e3e034644aed6241ccd7bf80c499241822329f19248b7266db4b8506c7595f9
   weather:
     '000': sha256:0505741db7f3ba845fe0b7dfb9e5f88eca9f3cc6e9e7510b22f3e73b0103e8fe
   weather.forecast:
     '000': sha256:d5898d35fd8250e8c80811e6df2c90c66cddc316efaf4ca36bc4fdd38c931601
-  gregorian.holiday:
-    '000': sha256:05b75526379c115fbd11477aea04933e265a687c6947755d5a6eef0d892e8757
-  tou.season:
-    '000': sha256:3e3e034644aed6241ccd7bf80c499241822329f19248b7266db4b8506c7595f9
-  tou.period.schedule:
-    '000': sha256:55f7f8aeda8de3057767ee437836eaa5a8e92c00cf5127955bf576c7e64b470d
-  tou.delivery.price:
-    '000': sha256:563b162f49a761b82c60f43f5a58cf30be103047a1bc9f9b641cda4c9d1efc0c
-  residential.tou.tariff:
-    '000': sha256:23bb2153cffd349b1fdb31f2036b1776bdeefda6fda6e8023115b6bcd5b1b0b2
-  gw.delivery.completeness:
-    '000': sha256:75f557efe366e3f0d4af77399bce2c5dbc67eb46c7d1ff22dc4a9bd72109fa94

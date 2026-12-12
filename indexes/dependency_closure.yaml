@@ -3269,6 +3269,7 @@ types:
       enums: []
       formats:
       - non.negative.int
+      - pascal.case
       - positive.int
       - spaceheat.name
       - uuid4.str
@@ -3405,6 +3406,17 @@ types:
       enums: []
       formats:
       - non.negative.int
+      - positive.int
+      - spaceheat.name
+      - uuid4.str
+      types:
+      - i2c.reg.address:000
+      versionless_types: []
+    '001':
+      enums: []
+      formats:
+      - non.negative.int
+      - pascal.case
       - positive.int
       - spaceheat.name
       - uuid4.str

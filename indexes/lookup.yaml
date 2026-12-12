@@ -961,9 +961,10 @@ types:
     versions:
       '000': definitions/types/i2c.write.byte/000.yaml
   i2c.write.reg:
-    latest_version: '000'
+    latest_version: '001'
     versioning_strategy: literal
     versions:
+      '001': definitions/types/i2c.write.reg/001.yaml
       '000': definitions/types/i2c.write.reg/000.yaml
   keyparam.change.log:
     latest_version: '000'

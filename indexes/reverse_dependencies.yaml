@@ -631,6 +631,7 @@ types:
       used_by:
       - i2c.read.reg:000
       - i2c.write.reg:000
+      - i2c.write.reg:001
   i2c.relay.capability:
     '000':
       used_by:
@@ -1875,6 +1876,7 @@ formats:
     - i2c.write.bit:000
     - i2c.write.byte:000
     - i2c.write.reg:000
+    - i2c.write.reg:001
     - pico.heartbeat:000
     - scada.board.component.gt:000
     - zero.ten.power.on:000
@@ -1905,11 +1907,13 @@ formats:
     - i2c.expander:000
     - i2c.multichannel.dt.relay.component.gt:004
     - i2c.mux:000
+    - i2c.read.bytes:000
     - i2c.relay.capability:000
     - i2c.relay.component.gt:000
     - i2c.relay.config:000
     - i2c.thermistor.interface.capability:000
     - i2c.thermistor.reader.component.gt:000
+    - i2c.write.reg:001
     - operating.state.sequence:000
     - pico.btu.meter.component.gt:000
     - pico.flow.module.component.gt:001
@@ -2015,6 +2019,7 @@ formats:
     - i2c.thermistor.interface.capability:000
     - i2c.thermistor.reader.component.gt:000
     - i2c.write.reg:000
+    - i2c.write.reg:001
     - layout.lite:001
     - layout.lite:002
     - layout.lite:003
@@ -2128,6 +2133,7 @@ formats:
     - i2c.write.bit:000
     - i2c.write.byte:000
     - i2c.write.reg:000
+    - i2c.write.reg:001
     - maker.api.attribute.gt:000
     - maker.api.attribute.gt:001
     - microvolts:100
@@ -2488,6 +2494,7 @@ formats:
     - i2c.write.bit:000
     - i2c.write.byte:000
     - i2c.write.reg:000
+    - i2c.write.reg:001
     - latest.price:000
     - latest.price:001
     - latest.price:002
