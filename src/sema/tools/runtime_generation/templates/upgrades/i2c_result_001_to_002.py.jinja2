@@ -1,0 +1,8 @@
+    def upgrade(self) -> {{ i2c_result_002_class_name }}:
+        """Operation ref moves to i2c.operation/002; optional StartUnixMs,
+        OffsetsUs and Values for ReadBurst results (axiom 2 BurstFields);
+        UnixTimeMs becomes CreatedMs."""
+        data = self.model_dump()
+        data["version"] = "002"
+        data["created_ms"] = data.pop("unix_time_ms")
+        return {{ i2c_result_002_class_name }}.model_validate(data)

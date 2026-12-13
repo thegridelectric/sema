@@ -6,7 +6,7 @@ from sema.runtime.property_format import NonNegativeInt
 from sema.runtime.property_format import SpaceheatName
 from sema.runtime.property_format import UTCMilliseconds
 from sema.runtime.property_format import UUID4Str
-from sema.runtime.types.i2c_result import I2cResult
+from sema.runtime.types.old_versions.i2c_result_001 import I2cResult001
 
 
 class I2cResult000(SemaType):
@@ -39,9 +39,9 @@ class I2cResult000(SemaType):
             )
         return self
 
-    def upgrade(self) -> I2cResult:
+    def upgrade(self) -> I2cResult001:
         """Operation ref moves to i2c.operation/001; optional Bytes list for
         multi-byte (ReadBytes) results."""
         data = self.model_dump()
         data["version"] = "001"
-        return I2cResult.model_validate(data)
+        return I2cResult001.model_validate(data)

@@ -1416,6 +1416,13 @@ types:
       "000":
         summary: "Initial draft (Bus, Address, TriggerId)."
 
+  i2c.read.burst:
+    latest_version: "000"
+    versioning_strategy: "literal"
+    versions:
+      "000":
+        summary: "Initial version (Bus, Address, NumBytes, Count, IntervalUs, TriggerId, optional MuxName and MuxChannel; axioms NumBytesRange, MuxPairing, BurstBound)."
+
   i2c.read.bytes:
     latest_version: "000"
     versioning_strategy: "literal"
@@ -1459,9 +1466,11 @@ types:
         summary: "Initial draft (RelayName, I2cBus, Address, SupportedWiringConfigs, Notes)."
 
   i2c.result:
-    latest_version: "001"
+    latest_version: "002"
     versioning_strategy: "literal"
     versions:
+      "002":
+        summary: "Operation ref moves to i2c.operation/002; optional StartUnixMs, OffsetsUs and Values for ReadBurst results (axiom 2 BurstFields); UnixTimeMs becomes CreatedMs."
       "001":
         summary: "Operation ref moves to i2c.operation/001; optional Bytes list for multi-byte (ReadBytes) results."
       "000":
@@ -2711,6 +2720,9 @@ enums:
     enum_type: "versioned"
     note: "This enum is versioned; new versions are additive only."
     versions:
+      "002":
+        added_values:
+          - "ReadBurst"
       "001":
         added_values:
           - "WriteByte"

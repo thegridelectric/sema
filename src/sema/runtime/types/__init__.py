@@ -183,6 +183,7 @@ from sema.runtime.types.i2c_multichannel_dt_relay_component_gt import (
 )
 from sema.runtime.types.i2c_mux import I2cMux
 from sema.runtime.types.i2c_read_bit import I2cReadBit
+from sema.runtime.types.i2c_read_burst import I2cReadBurst
 from sema.runtime.types.i2c_read_bytes import I2cReadBytes
 from sema.runtime.types.i2c_read_reg import I2cReadReg
 from sema.runtime.types.i2c_reg_address import I2cRegAddress
@@ -440,6 +441,7 @@ __all__ = [
     "I2cMultichannelDtRelayComponentGt",
     "I2cMux",
     "I2cReadBit",
+    "I2cReadBurst",
     "I2cReadBytes",
     "I2cReadReg",
     "I2cRegAddress",

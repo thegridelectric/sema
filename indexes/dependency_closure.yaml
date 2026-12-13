@@ -3264,6 +3264,18 @@ types:
       types:
       - i2c.bit.address:000
       versionless_types: []
+  i2c.read.burst:
+    '000':
+      enums: []
+      formats:
+      - non.negative.int
+      - pascal.case
+      - positive.int
+      - spaceheat.name
+      - uuid4.str
+      types:
+      - i2c.reg.address:000
+      versionless_types: []
   i2c.read.bytes:
     '000':
       enums: []
@@ -3342,6 +3354,16 @@ types:
     '001':
       enums:
       - i2c.operation:001
+      formats:
+      - non.negative.int
+      - spaceheat.name
+      - utc.milliseconds
+      - uuid4.str
+      types: []
+      versionless_types: []
+    '002':
+      enums:
+      - i2c.operation:002
       formats:
       - non.negative.int
       - spaceheat.name
