@@ -1,0 +1,10 @@
+    def upgrade(self) -> {{ scada_control_capabilities_004_class_name }}:
+        """
+        - RelayNodes, DacNodes, CommandNodes: spaceheat.node.gt:303 -> 304
+        """
+        data = self.model_dump()
+        for key in ("relay_nodes", "dac_nodes", "command_nodes"):
+            for node in data[key]:
+                node["version"] = "304"
+        data["version"] = "004"
+        return {{ scada_control_capabilities_004_class_name }}.model_validate(data)

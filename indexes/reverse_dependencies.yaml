@@ -90,8 +90,10 @@ types:
       - layout.lite:013
       - layout.lite:014
       - layout.lite:015
+      - layout.lite:016
       - scada.control.capabilities:002
       - scada.control.capabilities:003
+      - scada.control.capabilities:004
   derived.channel.gt:
     '000':
       used_by:
@@ -117,6 +119,7 @@ types:
       - layout.lite:013
       - layout.lite:014
       - layout.lite:015
+      - layout.lite:016
   device.component.gt:
     '000':
       used_by:
@@ -303,6 +306,7 @@ types:
     '001':
       used_by:
       - scada.control.capabilities:003
+      - scada.control.capabilities:004
   gw.command.transition:
     '000':
       used_by:
@@ -357,6 +361,7 @@ types:
       - layout.lite:013
       - layout.lite:014
       - layout.lite:015
+      - layout.lite:016
   gw.tou.tariff:
     '000':
       used_by:
@@ -579,10 +584,19 @@ types:
     '000':
       used_by:
       - gw1.scada.device.type.gt:000
+  i2c.ct.channel.config:
+    '000':
+      used_by:
+      - i2c.ct.reader.component.gt:000
   i2c.ct.interface.capability:
     '000':
       used_by:
       - gw1.scada.device.type.gt:000
+  i2c.ct.reader.component.gt:
+    '000':
+      used_by:
+      - gw.katahdin.layout:000
+      - gw.nolan.layout:000
   i2c.dac.capability:
     '000':
       used_by:
@@ -813,6 +827,7 @@ types:
       used_by:
       - gw.operational.params:000
       - layout.lite:015
+      - layout.lite:016
   scada.board.component.gt:
     '000':
       used_by:
@@ -905,16 +920,21 @@ types:
       - scada.control.capabilities:001
     '303':
       used_by:
-      - gw.house0.layout:000
-      - gw.house0.no.sieg:000
-      - gw.katahdin.layout:000
-      - gw.nolan.layout:000
       - layout.lite:013
       - layout.lite:014
       - layout.lite:015
       - new.command.tree:003
       - scada.control.capabilities:002
       - scada.control.capabilities:003
+    '304':
+      used_by:
+      - gw.house0.layout:000
+      - gw.house0.no.sieg:000
+      - gw.katahdin.layout:000
+      - gw.nolan.layout:000
+      - layout.lite:016
+      - new.command.tree:004
+      - scada.control.capabilities:004
   spaceheat.telemetry.quantity.projection:
     '000':
       used_by:
@@ -1175,14 +1195,19 @@ enums:
       - spaceheat.node.gt:302
     '014':
       used_by:
-      - gw.house0.layout:000
-      - gw.house0.no.sieg:000
-      - gw.katahdin.layout:000
-      - gw.nolan.layout:000
       - new.command.tree:003
       - scada.control.capabilities:002
       - scada.control.capabilities:003
       - spaceheat.node.gt:303
+    '015':
+      used_by:
+      - gw.house0.layout:000
+      - gw.house0.no.sieg:000
+      - gw.katahdin.layout:000
+      - gw.nolan.layout:000
+      - new.command.tree:004
+      - scada.control.capabilities:004
+      - spaceheat.node.gt:304
   gw1.emission.method:
     '000':
       used_by:
@@ -1308,6 +1333,7 @@ enums:
     '000':
       used_by:
       - gw.adc.waveform:000
+      - i2c.ct.channel.config:000
       - i2c.thermistor.channel.config:000
   i2c.adc.type:
     '000':
@@ -1582,6 +1608,7 @@ formats:
     - spaceheat.node.gt:301
     - spaceheat.node.gt:302
     - spaceheat.node.gt:303
+    - spaceheat.node.gt:304
     - zone.circuit.governance.cmd:000
   hex.char:
     used_by:
@@ -1727,6 +1754,7 @@ formats:
     - layout.lite:013
     - layout.lite:014
     - layout.lite:015
+    - layout.lite:016
     - machine.states:000
     - market.product:000
     - market.terms:000
@@ -1734,6 +1762,7 @@ formats:
     - new.command.tree:001
     - new.command.tree:002
     - new.command.tree:003
+    - new.command.tree:004
     - relay.actor.config:001
     - relay.actor.config:002
     - relay.actor.config:003
@@ -1750,6 +1779,7 @@ formats:
     - scada.control.capabilities:001
     - scada.control.capabilities:002
     - scada.control.capabilities:003
+    - scada.control.capabilities:004
     - scada.params:000
     - scada.params:001
     - scada.params:002
@@ -1907,6 +1937,7 @@ formats:
     - hubitat.poller.component.gt:000
     - i2c.bus:000
     - i2c.ct.interface.capability:000
+    - i2c.ct.reader.component.gt:000
     - i2c.dac.capability:000
     - i2c.dac.output.component.gt:000
     - i2c.dac.writer.component.gt:000
@@ -1941,6 +1972,7 @@ formats:
     - gw.operational.params:000
     - hp.control.box.device.type.gt:000
     - hp.device.type.gt:000
+    - i2c.ct.channel.config:000
     - i2c.ct.interface.capability:000
     - i2c.thermistor.interface.capability:000
     - pico.btu.meter.component.gt:000
@@ -2015,6 +2047,7 @@ formats:
     - hubitat.poller.gt:000
     - hubitat.poller.gt:001
     - i2c.ct.interface.capability:000
+    - i2c.ct.reader.component.gt:000
     - i2c.dac.capability:000
     - i2c.dac.channel.config:000
     - i2c.expander:000
@@ -2061,6 +2094,7 @@ formats:
     - spaceheat.node.gt:301
     - spaceheat.node.gt:302
     - spaceheat.node.gt:303
+    - spaceheat.node.gt:304
     - synth.channel.gt:000
     - tank.module.params:110
     - tank.module.params:200
@@ -2130,6 +2164,7 @@ formats:
     - gw.state.machine:000
     - gw1.hvac.zone:000
     - gw1.zone.call.circuit:000
+    - i2c.ct.channel.config:000
     - i2c.multichannel.dt.relay.component.gt:003
     - i2c.multichannel.dt.relay.component.gt:004
     - i2c.read.bit:000
@@ -2177,6 +2212,7 @@ formats:
     - spaceheat.node.gt:301
     - spaceheat.node.gt:302
     - spaceheat.node.gt:303
+    - spaceheat.node.gt:304
     - synced.readings.bundle:001
     - synced.readings:000
     - synth.channel.gt:000
@@ -2312,12 +2348,14 @@ formats:
     - layout.lite:013
     - layout.lite:014
     - layout.lite:015
+    - layout.lite:016
     - machine.states:000
     - market.terms:000
     - new.command.tree:000
     - new.command.tree:001
     - new.command.tree:002
     - new.command.tree:003
+    - new.command.tree:004
     - report.event:000
     - report.event:002
     - report.event:003
@@ -2329,6 +2367,7 @@ formats:
     - scada.control.capabilities:001
     - scada.control.capabilities:002
     - scada.control.capabilities:003
+    - scada.control.capabilities:004
     - scada.params:000
     - scada.params:001
     - scada.params:002
@@ -2489,6 +2528,7 @@ formats:
     - hubitat.poller.component.gt:000
     - hubitat.poller.gt:000
     - hubitat.poller.gt:001
+    - i2c.ct.reader.component.gt:000
     - i2c.dac.output.component.gt:000
     - i2c.dac.writer.component.gt:000
     - i2c.multichannel.dt.relay.component.gt:001
@@ -2526,6 +2566,7 @@ formats:
     - layout.lite:013
     - layout.lite:014
     - layout.lite:015
+    - layout.lite:016
     - market.product:000
     - pico.btu.meter.component.gt:000
     - pico.flow.module.component.gt:000
@@ -2566,6 +2607,7 @@ formats:
     - spaceheat.node.gt:301
     - spaceheat.node.gt:302
     - spaceheat.node.gt:303
+    - spaceheat.node.gt:304
     - synth.channel.gt:000
     - ta.deed:000
     - ta.deed:001

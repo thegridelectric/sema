@@ -1,6 +1,6 @@
 metadata:
   registry_version: "1.0"
-  last_updated: "2026-12-13T21:25:00Z"
+  last_updated: "2026-12-14T14:00:00Z"
   maintainer: "gridworks-energy"
 
 formats:
@@ -627,12 +627,18 @@ enums:
         status: "published"
 
   gw1.actor.class:
-    latest_version: "014"
+    latest_version: "015"
     owner: gridworks-energy
     enum_type: "versioned"
     description: "Classification of actors in the GridWorks SCADA system."
 
     versions:
+      "015":
+        schema_url: "https://schemas.electricity.works/enums/gw1.actor.class/015"
+        created: "2026-12-14T14:00:00Z"
+        status: "staging"
+        added_values:
+          - "I2cCtReader"
       "014":
         schema_url: "https://schemas.electricity.works/enums/gw1.actor.class/014"
         created: "2026-09-08T21:20:00Z"
@@ -4277,7 +4283,7 @@ types:
     versions:
       "000":
         schema_url: "https://schemas.electricity.works/types/gw.house0.layout/000"
-        created: "2026-11-25T18:20:00Z"
+        created: "2026-12-14T14:00:00Z"
         status: "staging"
         summary: "The complete deployable artifact for a House0-fleet home: every collection and Hydronic required. The word MEANS has-a-siegenthaler-loop (beech, maple); sieg-less homes are gw.house0.no.sieg. Components: eGauge, ADS111x thermistor snaps, the House0 board record (Krida expanders and GP8403 DACs) with per-relay and per-output components, pico flow and BTU meters, tank modules real and sim, Hubitat with poller, web-server, all over the DeviceType record model. The axioms carry the layout invariants; wording is identical across layout words where the axiom name is shared. The cold-override command node is required; the backup command node exists if and only if Hydronic.Backup is present, and the relays a backup names are Relay ShNodes (axiom BackupRelays). Axiom CirculatorRunningChannels: every circulator in Hydronic.Circulators has its running channel on the circulator-running strategy reading its declared power or CT input."
         direct_dependencies:
@@ -4309,7 +4315,7 @@ types:
             - "sim.pico.tank.module.component.gt:001"
             - "sim.sensor.component.gt:000"
             - "spaceheat.name"
-            - "spaceheat.node.gt:303"
+            - "spaceheat.node.gt:304"
             - "web.server.component.gt:001"
           axiom:
             - "gw.boiler.backup:001"
@@ -4317,7 +4323,7 @@ types:
             - "gw.zone.emitter.type:000"
             - "gw0.required.energy.layered:000"
             - "gw0.usable.energy.layered:000"
-            - "gw1.actor.class:014"
+            - "gw1.actor.class:015"
             - "gw1.quantity:003"
             - "gw2.lc.top.state:000"
             - "zone.setpoint.source:000"
@@ -4331,7 +4337,7 @@ types:
     versions:
       "000":
         schema_url: "https://schemas.electricity.works/types/gw.house0.no.sieg/000"
-        created: "2026-11-25T18:20:00Z"
+        created: "2026-12-14T14:00:00Z"
         status: "staging"
         summary: "The complete deployable artifact for a House0-fleet home with no Siegenthaler loop (elm, fir, oak): every collection and Hydronic required. Homes with a loop are gw.house0.layout. No sieg-loop command node, sieg channels or sieg relays are required; PrimaryFlowSource is Measured. RequiredActuators names secondary-pump-relay and secondary-pump-hack-relay, both of which hp-boss owns beside the call relay (a plant with a heat exchanger between the heat pump and the house has a secondary pump; the hack relay is the one whose contacts the pump feed still passes through, energized with the pump until it is wired out). Components: eGauge, ADS111x thermistor snaps, the House0 board record (Krida expanders and GP8403 DACs) with per-relay and per-output components, pico flow and BTU meters, tank modules real and sim, Hubitat with poller, web-server, all over the DeviceType record model. The axioms carry the layout invariants; wording is identical across layout words where the axiom name is shared. The cold-override command node is required; the backup command node exists if and only if Hydronic.Backup is present, and the relays a backup names are Relay ShNodes (axiom BackupRelays). Axiom 39 HpWatchNode: an hp-watch node, whose sensed running state hp-boss runs the secondary pump from. Axiom 38 CirculatorRunningChannels replaces the secondary-pump special case: every circulator in Hydronic.Circulators has its running channel on the circulator-running strategy reading its declared power or CT input."
         direct_dependencies:
@@ -4363,7 +4369,7 @@ types:
             - "sim.pico.tank.module.component.gt:001"
             - "sim.sensor.component.gt:000"
             - "spaceheat.name"
-            - "spaceheat.node.gt:303"
+            - "spaceheat.node.gt:304"
             - "web.server.component.gt:001"
           axiom:
             - "gw.boiler.backup:001"
@@ -4371,7 +4377,7 @@ types:
             - "gw.zone.emitter.type:000"
             - "gw0.required.energy.layered:000"
             - "gw0.usable.energy.layered:000"
-            - "gw1.actor.class:014"
+            - "gw1.actor.class:015"
             - "gw1.quantity:003"
             - "gw2.lc.top.state:000"
             - "zone.setpoint.source:000"
@@ -4450,7 +4456,7 @@ types:
     versions:
       "000":
         schema_url: "https://schemas.electricity.works/types/gw.katahdin.layout/000"
-        created: "2026-11-25T18:20:00Z"
+        created: "2026-12-14T14:00:00Z"
         status: "staging"
         summary: "The complete deployable artifact for a Katahdin home (schematic D1116): monobloc heat pump, plate heat exchanger, secondary pump, a water store of one to six tanks (Hydronic.WaterStore required; the bound is gw.water.store TankCount) charged through the V2 hot-top / V3 cold-top valve pair and discharged by the distribution pump, the gw108 board. A copy of gw.nolan.layout 000 with the buffer, the iso valve and the store pump removed: RequiredActuators names vdc-relay, secondary-pump-relay, hp-scada-ops-relay and the four FCM valve relays v1-hx-house-relay, v2-store-hot-relay, v3-store-cold-relay, v4-house-return-relay, plus v5-boiler-relay where Hydronic.Backup is a boiler; both 0-10 V outputs secondary-010v and dist-010v; RequiredSensing is the four BTU meters (primary, secondary, store, dist) and the heat-pump and pump powers. No BufferTank or SingleStoreTank axiom; element relays come from Hydronic.Backup through BackupRelays, which requires a boiler backup to have no FailsafeRelayName (the boiler fires on its own aquastat; a dead scada leaves the heat pump off) and ValveDefaultsFollowBackup ties the V4 and V5 relay configs to the backup kind so the valves rest in the D1116 failsafe posture. InterceptPassesAtRest requires the intercept relay to pass the aquastat signal to the boiler when de-energized. This is the first layout with no store-pump-relay: scada code that requires one (HydronicSpaceheatNodeNames.store_pump_relay, the store_pump_relay layout accessor, the store pump monitor and doctor) does not hold for this family. Every other axiom keeps the Nolan wording verbatim, renumbered from 1."
         direct_dependencies:
@@ -4468,6 +4474,7 @@ types:
             - "gw1.scada.device.type.gt:000"
             - "hp.control.box.device.type.gt:000"
             - "hp.device.type.gt:000"
+            - "i2c.ct.reader.component.gt:000"
             - "i2c.dac.output.component.gt:000"
             - "i2c.relay.component.gt:000"
             - "i2c.thermistor.reader.component.gt:000"
@@ -4479,14 +4486,14 @@ types:
             - "sim.pico.tank.module.component.gt:001"
             - "sim.sensor.component.gt:000"
             - "spaceheat.name"
-            - "spaceheat.node.gt:303"
+            - "spaceheat.node.gt:304"
             - "web.server.component.gt:001"
           axiom:
             - "aquastat.control.state:000"
             - "gw.boiler.backup:001"
             - "gw.element.backup:000"
             - "gw.zone.emitter.type:000"
-            - "gw1.actor.class:014"
+            - "gw1.actor.class:015"
             - "gw1.quantity:003"
             - "gw2.lc.top.state:000"
             - "valve.open.or.closed:000"
@@ -4534,7 +4541,7 @@ types:
     versions:
       "000":
         schema_url: "https://schemas.electricity.works/types/gw.nolan.layout/000"
-        created: "2026-11-25T18:20:00Z"
+        created: "2026-12-14T14:00:00Z"
         status: "staging"
         summary: "The complete deployable artifact for a Nolan home: monobloc heat pump, one store tank, the gw108 board. Components are the cac-free DeviceType versions; DeviceTypes holds the per-family device-type records; every relay is a per-relay component against the board record. The axioms carry the layout invariants; wording is identical across layout words where the axiom name is shared. The cold-override command node is required; the backup command node exists if and only if Hydronic.Backup is present, and the relays a backup names are Relay ShNodes (axiom BackupRelays). Axiom CirculatorRunningChannels: every circulator in Hydronic.Circulators has its running channel on the circulator-running strategy reading its declared power or CT input."
         direct_dependencies:
@@ -4552,6 +4559,7 @@ types:
             - "gw1.scada.device.type.gt:000"
             - "hp.control.box.device.type.gt:000"
             - "hp.device.type.gt:000"
+            - "i2c.ct.reader.component.gt:000"
             - "i2c.dac.output.component.gt:000"
             - "i2c.relay.component.gt:000"
             - "i2c.thermistor.reader.component.gt:000"
@@ -4563,13 +4571,13 @@ types:
             - "sim.pico.tank.module.component.gt:001"
             - "sim.sensor.component.gt:000"
             - "spaceheat.name"
-            - "spaceheat.node.gt:303"
+            - "spaceheat.node.gt:304"
             - "web.server.component.gt:001"
           axiom:
             - "gw.boiler.backup:001"
             - "gw.element.backup:000"
             - "gw.zone.emitter.type:000"
-            - "gw1.actor.class:014"
+            - "gw1.actor.class:015"
             - "gw1.quantity:003"
             - "gw2.lc.top.state:000"
             - "zone.setpoint.source:000"
@@ -5907,6 +5915,24 @@ types:
             - "non.negative.int"
             - "pascal.case"
 
+  i2c.ct.channel.config:
+    latest_version: "000"
+    owner: gridworks-energy
+    versioning_strategy: "literal"
+    description: "Per-channel binding for one current-transformer input read through an I2C ADC: the channel name, the ADC pin, and the volts of mean-removed RMS per primary amp."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/types/i2c.ct.channel.config/000"
+        created: "2026-12-14T14:00:00Z"
+        status: "staging"
+        summary: "Initial version."
+        direct_dependencies:
+          structural:
+            - "i2c.adc.channel:000"
+            - "positive.float"
+            - "spaceheat.name"
+
   i2c.ct.interface.capability:
     latest_version: "000"
     owner: gridworks-energy
@@ -5927,6 +5953,25 @@ types:
             - "pascal.case"
             - "positive.float"
             - "positive.int"
+
+  i2c.ct.reader.component.gt:
+    latest_version: "000"
+    owner: gridworks-energy
+    versioning_strategy: "literal"
+    description: "Configuration for an I2C current-transformer reader that samples one board-resident ADC (named by AdcName against the board record) and publishes each channel's mean-removed RMS current."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/types/i2c.ct.reader.component.gt/000"
+        created: "2026-12-14T14:00:00Z"
+        status: "staging"
+        summary: "Initial version. AdcName names the board record's CtAdc; DataRateSps is the continuous rate written into the ADC config word; BoardComponentId anchors the reader to its scada board."
+        direct_dependencies:
+          structural:
+            - "i2c.ct.channel.config:000"
+            - "pascal.case"
+            - "positive.int"
+            - "uuid4.str"
 
   i2c.dac.capability:
     latest_version: "000"
@@ -6515,12 +6560,28 @@ types:
             - "utc.milliseconds"
 
   layout.lite:
-    latest_version: "015"
+    latest_version: "016"
     owner: gridworks-energy
     versioning_strategy: "literal"
     description: "Runtime projection of the active SCADA context used to interpret reports, snapshots, and control-adjacent messages."
 
     versions:
+      "016":
+        schema_url: "https://schemas.electricity.works/types/layout.lite/016"
+        created: "2026-12-14T14:00:00Z"
+        status: "staging"
+        summary: >-
+          - ShNodes: spaceheat.node.gt:303 -> 304
+        direct_dependencies:
+          structural:
+            - "data.channel.gt:004"
+            - "derived.channel.gt:003"
+            - "gw.state.machine:000"
+            - "left.right.dot"
+            - "residential.tou.tariff:000"
+            - "spaceheat.node.gt:304"
+            - "utc.milliseconds"
+            - "uuid4.str"
       "015":
         schema_url: "https://schemas.electricity.works/types/layout.lite/015"
         created: "2026-12-01T13:45:00Z"
@@ -7008,12 +7069,25 @@ types:
             - "spaceheat.name"
 
   new.command.tree:
-    latest_version: "003"
+    latest_version: "004"
     owner: gridworks-energy
     versioning_strategy: "literal"
     description: "Full set of SpaceheatNodes describing a SCADA node's actor command hierarchy, sent to its LeafTransactiveNode."
 
     versions:
+      "004":
+        schema_url: "https://schemas.electricity.works/types/new.command.tree/004"
+        created: "2026-12-14T14:00:00Z"
+        status: "staging"
+        summary: >-
+          - ShNodes: spaceheat.node.gt:303 -> 304
+        direct_dependencies:
+          structural:
+            - "left.right.dot"
+            - "spaceheat.node.gt:304"
+            - "utc.milliseconds"
+          axiom:
+            - "gw1.actor.class:015"
       "003":
         schema_url: "https://schemas.electricity.works/types/new.command.tree/003"
         created: "2026-09-08T21:20:00Z"
@@ -7557,12 +7631,27 @@ types:
             - "uuid4.str"
 
   scada.control.capabilities:
-    latest_version: "003"
+    latest_version: "004"
     owner: gridworks-energy
     versioning_strategy: "literal"
     description: "Projection of the SCADA control surface: the nodes the tree root commands, their state channels, and each node's command interface; the cover of the live command tree."
 
     versions:
+      "004":
+        schema_url: "https://schemas.electricity.works/types/scada.control.capabilities/004"
+        created: "2026-12-14T14:00:00Z"
+        status: "staging"
+        summary: >-
+          - RelayNodes, DacNodes, CommandNodes: spaceheat.node.gt:303 -> 304
+        direct_dependencies:
+          structural:
+            - "data.channel.gt:004"
+            - "gw.command.interface:001"
+            - "left.right.dot"
+            - "spaceheat.node.gt:304"
+            - "utc.milliseconds"
+          axiom:
+            - "gw1.actor.class:015"
       "003":
         schema_url: "https://schemas.electricity.works/types/scada.control.capabilities/003"
         created: "2026-10-29T21:15:00Z"
@@ -8125,12 +8214,25 @@ types:
             - "uuid4.str"
 
   spaceheat.node.gt:
-    latest_version: "303"
+    latest_version: "304"
     owner: gridworks-energy
     versioning_strategy: "literal"
     description: "A Spaceheat node representing a named element in the SCADA system."
 
     versions:
+      "304":
+        schema_url: "https://schemas.electricity.works/types/spaceheat.node.gt/304"
+        created: "2026-12-14T14:00:00Z"
+        status: "staging"
+        summary: >-
+          - ActorClass: gw1.actor.class:014 -> 015 (adds I2cCtReader)
+        direct_dependencies:
+          structural:
+            - "gw1.actor.class:015"
+            - "handle.name"
+            - "positive.int"
+            - "spaceheat.name"
+            - "uuid4.str"
       "303":
         schema_url: "https://schemas.electricity.works/types/spaceheat.node.gt/303"
         created: "2026-09-08T21:20:00Z"

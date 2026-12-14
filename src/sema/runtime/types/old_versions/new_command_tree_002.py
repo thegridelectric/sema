@@ -3,7 +3,7 @@ from pydantic import model_validator
 from sema.runtime.base import SemaType
 from sema.runtime.property_format import LeftRightDot
 from sema.runtime.property_format import UTCMilliseconds
-from sema.runtime.types.new_command_tree import NewCommandTree
+from sema.runtime.types.old_versions.new_command_tree_003 import NewCommandTree003
 from sema.runtime.types.old_versions.spaceheat_node_gt_302 import SpaceheatNodeGt302
 
 
@@ -98,7 +98,7 @@ class NewCommandTree002(SemaType):
                     )
         return self
 
-    def upgrade(self) -> NewCommandTree:
+    def upgrade(self) -> NewCommandTree003:
         """
         - ShNodes: spaceheat.node.gt:302 -> 303
         - Axiom 2 ActuatorLeaves: FiveVBoss joins the command-node classes
@@ -107,4 +107,4 @@ class NewCommandTree002(SemaType):
         for node in data["sh_nodes"]:
             node["version"] = "303"
         data["version"] = "003"
-        return NewCommandTree.model_validate(data)
+        return NewCommandTree003.model_validate(data)

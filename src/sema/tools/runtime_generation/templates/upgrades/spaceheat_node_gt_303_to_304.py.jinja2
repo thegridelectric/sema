@@ -1,0 +1,7 @@
+    def upgrade(self) -> {{ spaceheat_node_gt_304_class_name }}:
+        """
+        - ActorClass: gw1.actor.class:014 -> 015 (adds I2cCtReader)
+        """
+        data = self.model_dump()
+        data["version"] = "304"
+        return {{ spaceheat_node_gt_304_class_name }}.model_validate(data)

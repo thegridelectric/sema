@@ -172,7 +172,9 @@ from sema.runtime.types.hubitat_poller_component_gt import HubitatPollerComponen
 from sema.runtime.types.hubitat_poller_gt import HubitatPollerGt
 from sema.runtime.types.i2c_bit_address import I2cBitAddress
 from sema.runtime.types.i2c_bus import I2cBus
+from sema.runtime.types.i2c_ct_channel_config import I2cCtChannelConfig
 from sema.runtime.types.i2c_ct_interface_capability import I2cCtInterfaceCapability
+from sema.runtime.types.i2c_ct_reader_component_gt import I2cCtReaderComponentGt
 from sema.runtime.types.i2c_dac_capability import I2cDacCapability
 from sema.runtime.types.i2c_dac_channel_config import I2cDacChannelConfig
 from sema.runtime.types.i2c_dac_output_component_gt import I2cDacOutputComponentGt
@@ -432,7 +434,9 @@ __all__ = [
     "HubitatPollerGt",
     "I2cBitAddress",
     "I2cBus",
+    "I2cCtChannelConfig",
     "I2cCtInterfaceCapability",
+    "I2cCtReaderComponentGt",
     "I2cDacCapability",
     "I2cDacChannelConfig",
     "I2cDacOutputComponentGt",

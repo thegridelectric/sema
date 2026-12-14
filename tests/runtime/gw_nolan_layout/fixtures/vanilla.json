@@ -38,7 +38,7 @@
   "ShNodes": [
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "s",
       "ActorClass": "PrimaryScada",
       "DisplayName": "Keene Spruce Scada",
@@ -46,7 +46,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "s2",
       "ActorClass": "SecondaryScada",
       "DisplayName": "Secondary Scada",
@@ -54,7 +54,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "admin",
       "Handle": "admin",
       "ActorClass": "NoActor",
@@ -63,7 +63,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "auto",
       "Handle": "auto",
       "ActorClass": "NoActor",
@@ -72,7 +72,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "ltn",
       "ActorClass": "NoActor",
       "DisplayName": "LeafTransactiveNode",
@@ -80,7 +80,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "la",
       "ActorHierarchyName": "s.la",
       "Handle": "ltn.la",
@@ -90,7 +90,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "five-v-boss",
       "ActorHierarchyName": "s.five-v-boss",
       "Handle": "auto.five-v-boss",
@@ -100,7 +100,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "pico-cycler",
       "ActorHierarchyName": "s.pico-cycler",
       "Handle": "auto.five-v-boss.pico-cycler",
@@ -110,7 +110,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "derived-generator",
       "ActorHierarchyName": "s.derived-generator",
       "ActorClass": "DerivedGenerator",
@@ -119,7 +119,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "cold-watch",
       "ActorHierarchyName": "s.cold-watch",
       "ActorClass": "ColdWatch",
@@ -128,7 +128,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "hp-boss",
       "ActorHierarchyName": "s.hp-boss",
       "Handle": "auto.hp-boss",
@@ -138,7 +138,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "lc",
       "ActorHierarchyName": "s.lc",
       "Handle": "auto.lc",
@@ -148,7 +148,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "n",
       "Handle": "auto.lc.n",
       "ActorClass": "NoActor",
@@ -157,7 +157,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "gw108",
       "ActorClass": "NoActor",
       "DisplayName": "Spruce GW108 board",
@@ -166,7 +166,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "i2c-bus",
       "ActorHierarchyName": "s.i2c-bus",
       "ActorClass": "I2cBus",
@@ -175,7 +175,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "power-meter",
       "ActorHierarchyName": "s.power-meter",
       "ActorClass": "PowerMeter",
@@ -185,7 +185,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "buffer-top-elt",
       "ActorClass": "NoActor",
       "DisplayName": "Buffer Top Elt",
@@ -194,7 +194,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "buffer-bottom-elt",
       "ActorClass": "NoActor",
       "DisplayName": "Buffer Bottom Elt",
@@ -203,7 +203,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "tank1-top-elt",
       "ActorClass": "NoActor",
       "DisplayName": "Tank1 Top Elt",
@@ -212,7 +212,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "tank1-bottom-elt",
       "ActorClass": "NoActor",
       "DisplayName": "Tank1 Bottom Elt",
@@ -221,7 +221,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "secondary-pump",
       "ActorClass": "NoActor",
       "DisplayName": "Secondary Pump",
@@ -230,7 +230,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "hp-ctrl-box",
       "ActorClass": "NoActor",
       "DisplayName": "Hp Ctrl Box",
@@ -240,7 +240,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "hp-odu",
       "ActorClass": "NoActor",
       "DisplayName": "Hp Odu",
@@ -250,7 +250,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "hp-watch",
       "ActorHierarchyName": "s.hp-watch",
       "ActorClass": "HpWatch",
@@ -259,7 +259,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "economy-energy-l1",
       "ActorClass": "NoActor",
       "DisplayName": "Economy Energy L1",
@@ -268,7 +268,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "economy-energy-l2",
       "ActorClass": "NoActor",
       "DisplayName": "Economy Energy L2",
@@ -277,7 +277,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "web-server",
       "ActorClass": "NoActor",
       "DisplayName": "Web Server",
@@ -286,7 +286,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "vdc-relay",
       "ActorHierarchyName": "s.vdc-relay",
       "Handle": "auto.five-v-boss.pico-cycler.vdc-relay",
@@ -297,7 +297,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone1-bedrooms-failsafe-relay",
       "ActorHierarchyName": "s.zone1-bedrooms-failsafe-relay",
       "Handle": "auto.zone1-bedrooms-failsafe-relay",
@@ -308,7 +308,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone1-bedrooms-ops-relay",
       "ActorHierarchyName": "s.zone1-bedrooms-ops-relay",
       "Handle": "auto.zone1-bedrooms-ops-relay",
@@ -319,7 +319,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone2-living-rm-failsafe-relay",
       "ActorHierarchyName": "s.zone2-living-rm-failsafe-relay",
       "Handle": "auto.zone2-living-rm-failsafe-relay",
@@ -330,7 +330,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone2-living-rm-ops-relay",
       "ActorHierarchyName": "s.zone2-living-rm-ops-relay",
       "Handle": "auto.zone2-living-rm-ops-relay",
@@ -341,7 +341,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone3-upstairs-failsafe-relay",
       "ActorHierarchyName": "s.zone3-upstairs-failsafe-relay",
       "Handle": "auto.zone3-upstairs-failsafe-relay",
@@ -352,7 +352,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone3-upstairs-ops-relay",
       "ActorHierarchyName": "s.zone3-upstairs-ops-relay",
       "Handle": "auto.zone3-upstairs-ops-relay",
@@ -363,7 +363,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone4-garage-failsafe-relay",
       "ActorHierarchyName": "s.zone4-garage-failsafe-relay",
       "Handle": "auto.zone4-garage-failsafe-relay",
@@ -374,7 +374,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone4-garage-ops-relay",
       "ActorHierarchyName": "s.zone4-garage-ops-relay",
       "Handle": "auto.zone4-garage-ops-relay",
@@ -385,7 +385,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone5-living-rm-fancoil-failsafe-relay",
       "ActorHierarchyName": "s.zone5-living-rm-fancoil-failsafe-relay",
       "Handle": "auto.zone5-living-rm-fancoil-failsafe-relay",
@@ -396,7 +396,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone5-living-rm-fancoil-ops-relay",
       "ActorHierarchyName": "s.zone5-living-rm-fancoil-ops-relay",
       "Handle": "auto.zone5-living-rm-fancoil-ops-relay",
@@ -407,7 +407,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "hp-scada-ops-relay",
       "ActorHierarchyName": "s.hp-scada-ops-relay",
       "Handle": "auto.hp-boss.hp-scada-ops-relay",
@@ -418,7 +418,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "secondary-pump-relay",
       "ActorHierarchyName": "s.secondary-pump-relay",
       "Handle": "auto.hp-boss.secondary-pump-relay",
@@ -429,7 +429,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "iso-valve-relay",
       "ActorHierarchyName": "s.iso-valve-relay",
       "Handle": "auto.iso-valve-relay",
@@ -440,7 +440,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "charge-valve-relay",
       "ActorHierarchyName": "s.charge-valve-relay",
       "Handle": "auto.charge-valve-relay",
@@ -451,7 +451,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "store-pump-relay",
       "ActorHierarchyName": "s.store-pump-relay",
       "Handle": "auto.store-pump-relay",
@@ -462,7 +462,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "buffer-top-elt-relay",
       "ActorHierarchyName": "s.buffer-top-elt-relay",
       "Handle": "auto.buffer-top-elt-relay",
@@ -473,7 +473,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "buffer-bottom-elt-relay",
       "ActorHierarchyName": "s.buffer-bottom-elt-relay",
       "Handle": "auto.buffer-bottom-elt-relay",
@@ -484,7 +484,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "tank1-top-elt-relay",
       "ActorHierarchyName": "s.tank1-top-elt-relay",
       "Handle": "auto.tank1-top-elt-relay",
@@ -495,7 +495,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "tank1-bottom-elt-relay",
       "ActorHierarchyName": "s.tank1-bottom-elt-relay",
       "Handle": "auto.tank1-bottom-elt-relay",
@@ -506,7 +506,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "secondary-010v",
       "ActorHierarchyName": "s.secondary-010v",
       "Handle": "auto.secondary-010v",
@@ -517,7 +517,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone1-bedrooms",
       "ActorClass": "NoActor",
       "DisplayName": "Zone 1 Bedrooms",
@@ -525,7 +525,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone2-living-rm",
       "ActorClass": "NoActor",
       "DisplayName": "Zone 2 Living Rm",
@@ -533,7 +533,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone3-upstairs",
       "ActorClass": "NoActor",
       "DisplayName": "Zone 3 Upstairs",
@@ -541,7 +541,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone4-garage",
       "ActorClass": "NoActor",
       "DisplayName": "Zone 4 Garage",
@@ -549,7 +549,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone1-bedrooms-whitewire",
       "ActorClass": "NoActor",
       "DisplayName": "Zone 1 Bedrooms Whitewire",
@@ -557,7 +557,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone1-bedrooms-opto",
       "ActorHierarchyName": "s.zone1-bedrooms-opto",
       "ActorClass": "GpioSensor",
@@ -567,7 +567,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone2-living-rm-whitewire",
       "ActorClass": "NoActor",
       "DisplayName": "Zone 2 Living Rm Whitewire",
@@ -575,7 +575,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone2-living-rm-opto",
       "ActorHierarchyName": "s.zone2-living-rm-opto",
       "ActorClass": "GpioSensor",
@@ -585,7 +585,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone3-upstairs-whitewire",
       "ActorClass": "NoActor",
       "DisplayName": "Zone 3 Upstairs Whitewire",
@@ -593,7 +593,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone3-upstairs-opto",
       "ActorHierarchyName": "s.zone3-upstairs-opto",
       "ActorClass": "GpioSensor",
@@ -603,7 +603,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone4-garage-whitewire",
       "ActorClass": "NoActor",
       "DisplayName": "Zone 4 Garage Whitewire",
@@ -611,7 +611,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone4-garage-opto",
       "ActorHierarchyName": "s.zone4-garage-opto",
       "ActorClass": "GpioSensor",
@@ -621,7 +621,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone5-living-rm-fancoil-whitewire",
       "ActorClass": "NoActor",
       "DisplayName": "Zone 5 Living Rm Fancoil Whitewire",
@@ -629,7 +629,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "zone5-living-rm-fancoil-opto",
       "ActorHierarchyName": "s.zone5-living-rm-fancoil-opto",
       "ActorClass": "GpioSensor",
@@ -639,7 +639,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "gw108-thermistor-reader",
       "ActorHierarchyName": "s.gw108-thermistor-reader",
       "ActorClass": "I2cThermistorReader",
@@ -649,7 +649,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "buffer",
       "ActorHierarchyName": "s.buffer",
       "ActorClass": "ApiTankModule",
@@ -659,7 +659,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "buffer-depth1",
       "ActorClass": "NoActor",
       "DisplayName": "buffer-depth1",
@@ -667,7 +667,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "buffer-depth2",
       "ActorClass": "NoActor",
       "DisplayName": "buffer-depth2",
@@ -675,7 +675,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "buffer-depth3",
       "ActorClass": "NoActor",
       "DisplayName": "buffer-depth3",
@@ -683,7 +683,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "tank1",
       "ActorHierarchyName": "s.tank1",
       "ActorClass": "ApiTankModule",
@@ -693,7 +693,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "tank1-depth1",
       "ActorClass": "NoActor",
       "DisplayName": "tank1-depth1",
@@ -701,7 +701,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "tank1-depth2",
       "ActorClass": "NoActor",
       "DisplayName": "tank1-depth2",
@@ -709,7 +709,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "tank1-depth3",
       "ActorClass": "NoActor",
       "DisplayName": "tank1-depth3",
@@ -717,7 +717,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "fancoil",
       "ActorHierarchyName": "s.fancoil",
       "ActorClass": "ApiTankModule",
@@ -727,7 +727,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "fancoil-depth1",
       "ActorClass": "NoActor",
       "DisplayName": "fancoil-depth1",
@@ -735,7 +735,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "fancoil-depth2",
       "ActorClass": "NoActor",
       "DisplayName": "fancoil-depth2",
@@ -743,7 +743,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "fancoil-depth3",
       "ActorClass": "NoActor",
       "DisplayName": "fancoil-depth3",
@@ -751,7 +751,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "floor1",
       "ActorHierarchyName": "s.floor1",
       "ActorClass": "ApiTankModule",
@@ -761,7 +761,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "floor1-depth1",
       "ActorClass": "NoActor",
       "DisplayName": "floor1-depth1",
@@ -769,7 +769,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "floor1-depth2",
       "ActorClass": "NoActor",
       "DisplayName": "floor1-depth2",
@@ -777,7 +777,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "floor1-depth3",
       "ActorClass": "NoActor",
       "DisplayName": "floor1-depth3",
@@ -785,7 +785,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "pipes1",
       "ActorHierarchyName": "s.pipes1",
       "ActorClass": "ApiTankModule",
@@ -795,7 +795,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "pipes1-depth1",
       "ActorClass": "NoActor",
       "DisplayName": "pipes1-depth1",
@@ -803,7 +803,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "pipes1-depth2",
       "ActorClass": "NoActor",
       "DisplayName": "pipes1-depth2",
@@ -811,7 +811,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "pipes1-depth3",
       "ActorClass": "NoActor",
       "DisplayName": "pipes1-depth3",
@@ -819,7 +819,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "primary-btu",
       "ActorHierarchyName": "s.primary-btu",
       "ActorClass": "ApiBtuMeter",
@@ -829,7 +829,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "primary-flow",
       "ActorClass": "NoActor",
       "DisplayName": "Primary Flow",
@@ -837,7 +837,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "hp-lwt",
       "ActorClass": "NoActor",
       "DisplayName": "Hp Lwt",
@@ -845,7 +845,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "hp-ewt",
       "ActorClass": "NoActor",
       "DisplayName": "Hp Ewt",
@@ -853,7 +853,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "secondary-btu",
       "ActorHierarchyName": "s.secondary-btu",
       "ActorClass": "ApiBtuMeter",
@@ -863,7 +863,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "secondary-flow",
       "ActorClass": "NoActor",
       "DisplayName": "Secondary Flow",
@@ -871,7 +871,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "secondary-lwt",
       "ActorClass": "NoActor",
       "DisplayName": "Secondary Lwt",
@@ -879,7 +879,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "secondary-ewt",
       "ActorClass": "NoActor",
       "DisplayName": "Secondary Ewt",
@@ -887,7 +887,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "secondary-pump-ct",
       "ActorClass": "NoActor",
       "DisplayName": "Secondary Pump Ct",
@@ -895,7 +895,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "store-btu",
       "ActorHierarchyName": "s.store-btu",
       "ActorClass": "ApiBtuMeter",
@@ -905,7 +905,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "store-flow",
       "ActorClass": "NoActor",
       "DisplayName": "Store Flow",
@@ -913,7 +913,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "store-hot-pipe",
       "ActorClass": "NoActor",
       "DisplayName": "Store Hot Pipe",
@@ -921,7 +921,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "store-cold-pipe",
       "ActorClass": "NoActor",
       "DisplayName": "Store Cold Pipe",
@@ -929,7 +929,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "dist-btu",
       "ActorHierarchyName": "s.dist-btu",
       "ActorClass": "ApiBtuMeter",
@@ -939,7 +939,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "dist-flow",
       "ActorClass": "NoActor",
       "DisplayName": "Dist Flow",
@@ -947,7 +947,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "dist-swt",
       "ActorClass": "NoActor",
       "DisplayName": "Dist Swt",
@@ -955,7 +955,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "dist-rwt",
       "ActorClass": "NoActor",
       "DisplayName": "Dist Rwt",
@@ -963,7 +963,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "primary-pump",
       "ActorClass": "NoActor",
       "DisplayName": "Primary Pump",
@@ -972,7 +972,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "store-pump",
       "ActorClass": "NoActor",
       "DisplayName": "Store Pump",
@@ -981,7 +981,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "dist-pump",
       "ActorClass": "NoActor",
       "DisplayName": "Dist Pump",
@@ -990,7 +990,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "buffer-cold-pipe",
       "ActorClass": "NoActor",
       "DisplayName": "Buffer Cold Pipe",
@@ -998,7 +998,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "backup",
       "ActorClass": "NoActor",
       "DisplayName": "LocalControl Backup",
@@ -1007,7 +1007,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "cold-override",
       "ActorClass": "NoActor",
       "DisplayName": "LocalControl Cold Override",
@@ -1016,7 +1016,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "scada-blind",
       "ActorClass": "NoActor",
       "DisplayName": "Scada Blind",
@@ -1025,7 +1025,7 @@
     },
     {
       "TypeName": "spaceheat.node.gt",
-      "Version": "303",
+      "Version": "304",
       "Name": "standby",
       "ActorClass": "NoActor",
       "DisplayName": "Standby",

@@ -1,0 +1,9 @@
+    def upgrade(self) -> {{ new_command_tree_004_class_name }}:
+        """
+        - ShNodes: spaceheat.node.gt:303 -> 304
+        """
+        data = self.model_dump()
+        for node in data["sh_nodes"]:
+            node["version"] = "304"
+        data["version"] = "004"
+        return {{ new_command_tree_004_class_name }}.model_validate(data)

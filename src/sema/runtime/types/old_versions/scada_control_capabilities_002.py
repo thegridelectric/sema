@@ -1,15 +1,17 @@
 from typing import Literal
 from pydantic import model_validator
 from sema.runtime.base import SemaType
-from sema.runtime.enums import Gw1ActorClass
+from sema.runtime.enums.old_versions.gw1_actor_class_014 import Gw1ActorClass014
 from sema.runtime.property_format import LeftRightDot
 from sema.runtime.property_format import UTCMilliseconds
 from sema.runtime.types.data_channel_gt import DataChannelGt
 from sema.runtime.types.old_versions.gw_command_interface_000 import (
     GwCommandInterface000,
 )
-from sema.runtime.types.scada_control_capabilities import ScadaControlCapabilities
-from sema.runtime.types.spaceheat_node_gt import SpaceheatNodeGt
+from sema.runtime.types.old_versions.scada_control_capabilities_003 import (
+    ScadaControlCapabilities003,
+)
+from sema.runtime.types.old_versions.spaceheat_node_gt_303 import SpaceheatNodeGt303
 
 
 class ScadaControlCapabilities002(SemaType):
@@ -17,9 +19,9 @@ class ScadaControlCapabilities002(SemaType):
 
     from_g_node_alias: LeftRightDot
     message_created_ms: UTCMilliseconds
-    relay_nodes: list[SpaceheatNodeGt]
-    dac_nodes: list[SpaceheatNodeGt]
-    command_nodes: list[SpaceheatNodeGt]
+    relay_nodes: list[SpaceheatNodeGt303]
+    dac_nodes: list[SpaceheatNodeGt303]
+    command_nodes: list[SpaceheatNodeGt303]
     control_channels: list[DataChannelGt]
     command_interfaces: list[GwCommandInterface000]
     type_name: Literal["scada.control.capabilities"] = "scada.control.capabilities"
@@ -34,16 +36,16 @@ class ScadaControlCapabilities002(SemaType):
         c. No node in CommandNodes SHALL have ActorClass equal to Relay or ZeroTenOutputer.
         """
         actuator_classes = {
-            Gw1ActorClass.Relay,
-            Gw1ActorClass.ZeroTenOutputer,
+            Gw1ActorClass014.Relay,
+            Gw1ActorClass014.ZeroTenOutputer,
         }
         for node in self.relay_nodes:
-            if node.actor_class != Gw1ActorClass.Relay:
+            if node.actor_class != Gw1ActorClass014.Relay:
                 raise ValueError(
                     "Axiom 1 failed: every relay_nodes actor_class must be Relay."
                 )
         for node in self.dac_nodes:
-            if node.actor_class != Gw1ActorClass.ZeroTenOutputer:
+            if node.actor_class != Gw1ActorClass014.ZeroTenOutputer:
                 raise ValueError(
                     "Axiom 1 failed: every dac_nodes actor_class must be ZeroTenOutputer."
                 )
@@ -133,7 +135,7 @@ class ScadaControlCapabilities002(SemaType):
             )
         return self
 
-    def upgrade(self) -> ScadaControlCapabilities:
+    def upgrade(self) -> ScadaControlCapabilities003:
         """
         - CommandInterfaces[]: gw.command.interface 000 -> 001
         - A relay under an interior command node whose interface has
@@ -144,4 +146,4 @@ class ScadaControlCapabilities002(SemaType):
             i.upgrade().model_dump() for i in self.command_interfaces
         ]
         data["version"] = "003"
-        return ScadaControlCapabilities.model_validate(data)
+        return ScadaControlCapabilities003.model_validate(data)
