@@ -1,6 +1,6 @@
 metadata:
   registry_version: "1.0"
-  last_updated: "2026-12-14T14:00:00Z"
+  last_updated: "2026-12-14T23:50:00Z"
   maintainer: "gridworks-energy"
 
 formats:
@@ -636,7 +636,7 @@ enums:
       "015":
         schema_url: "https://schemas.electricity.works/enums/gw1.actor.class/015"
         created: "2026-12-14T14:00:00Z"
-        status: "staging"
+        status: "published"
         added_values:
           - "I2cCtReader"
       "014":
@@ -1212,7 +1212,7 @@ enums:
       "002":
         schema_url: "https://schemas.electricity.works/enums/i2c.operation/002"
         created: "2026-12-13T21:10:00Z"
-        status: "staging"
+        status: "published"
         added_values:
           - "ReadBurst"
       "001":
@@ -6165,7 +6165,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/i2c.read.burst/000"
         created: "2026-12-13T14:50:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial version (Bus, Address, NumBytes, Count, IntervalUs, TriggerId, optional MuxName and MuxChannel; axioms NumBytesRange, MuxPairing, BurstBound)."
         direct_dependencies:
           structural:
@@ -6293,7 +6293,7 @@ types:
       "002":
         schema_url: "https://schemas.electricity.works/types/i2c.result/002"
         created: "2026-12-13T21:10:00Z"
-        status: "staging"
+        status: "published"
         summary: "Operation ref moves to i2c.operation/002; optional StartUnixMs, OffsetsUs and Values for ReadBurst results (axiom 2 BurstFields); UnixTimeMs becomes CreatedMs."
         direct_dependencies:
           structural:
@@ -6569,7 +6569,7 @@ types:
       "016":
         schema_url: "https://schemas.electricity.works/types/layout.lite/016"
         created: "2026-12-14T14:00:00Z"
-        status: "staging"
+        status: "published"
         summary: >-
           - ShNodes: spaceheat.node.gt:303 -> 304
         direct_dependencies:
@@ -7078,7 +7078,7 @@ types:
       "004":
         schema_url: "https://schemas.electricity.works/types/new.command.tree/004"
         created: "2026-12-14T14:00:00Z"
-        status: "staging"
+        status: "published"
         summary: >-
           - ShNodes: spaceheat.node.gt:303 -> 304
         direct_dependencies:
@@ -7640,7 +7640,7 @@ types:
       "004":
         schema_url: "https://schemas.electricity.works/types/scada.control.capabilities/004"
         created: "2026-12-14T14:00:00Z"
-        status: "staging"
+        status: "published"
         summary: >-
           - RelayNodes, DacNodes, CommandNodes: spaceheat.node.gt:303 -> 304
         direct_dependencies:
@@ -8223,7 +8223,7 @@ types:
       "304":
         schema_url: "https://schemas.electricity.works/types/spaceheat.node.gt/304"
         created: "2026-12-14T14:00:00Z"
-        status: "staging"
+        status: "published"
         summary: >-
           - ActorClass: gw1.actor.class:014 -> 015 (adds I2cCtReader)
         direct_dependencies:
