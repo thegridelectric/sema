@@ -1,0 +1,9 @@
+    def upgrade(self) -> {{ layout_lite_016_class_name }}:
+        """
+        - ShNodes: spaceheat.node.gt:303 -> 304
+        """
+        data = self.model_dump()
+        for node in data["sh_nodes"]:
+            node["version"] = "304"
+        data["version"] = "016"
+        return {{ layout_lite_016_class_name }}.model_validate(data)

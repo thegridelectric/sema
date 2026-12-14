@@ -4,7 +4,7 @@ from sema.runtime.enums.gw_str_enum import SemaEnum
 
 
 class Gw1ActorClass(SemaEnum):
-    """Sema: https://schemas.electricity.works/enums/gw1.actor.class/014"""
+    """Sema: https://schemas.electricity.works/enums/gw1.actor.class/015"""
 
     NoActor = auto()
     PrimaryScada = auto()
@@ -37,6 +37,7 @@ class Gw1ActorClass(SemaEnum):
     FiveVBoss = auto()
     HpWatch = auto()
     ColdWatch = auto()
+    I2cCtReader = auto()
 
     @classmethod
     def default(cls) -> "Gw1ActorClass":
@@ -52,4 +53,4 @@ class Gw1ActorClass(SemaEnum):
 
     @classmethod
     def enum_version(cls) -> str:
-        return "014"
+        return "015"

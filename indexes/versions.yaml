@@ -1343,12 +1343,26 @@ types:
       "000":
         summary: "Initial draft (Name, BusNumber)."
 
+  i2c.ct.channel.config:
+    latest_version: "000"
+    versioning_strategy: "literal"
+    versions:
+      "000":
+        summary: "Initial version."
+
   i2c.ct.interface.capability:
     latest_version: "000"
     versioning_strategy: "literal"
     versions:
       "000":
         summary: "- Initial version. CT sibling of i2c.thermistor.interface.capability: Name, I2cBus, I2cAddress, AdcType, AdcReferenceVolts, Channels, optional MuxName and MuxChannel for an ADC behind a board mux (axiom MuxPairing). Replaces the generic i2c.adc.capability (deleted; staging-only, single referrer)."
+
+  i2c.ct.reader.component.gt:
+    latest_version: "000"
+    versioning_strategy: "literal"
+    versions:
+      "000":
+        summary: "Initial version. AdcName names the board record's CtAdc; DataRateSps is the continuous rate written into the ADC config word; BoardComponentId anchors the reader to its scada board."
 
   i2c.dac.capability:
     latest_version: "000"
@@ -1553,9 +1567,11 @@ types:
         summary: "Initial version. Layouts is a union of the layout.lite versions the deployed fleet sends (011, 012); SendTimeMs is the sender-time standard; Proof is the distributed-authority seam."
 
   layout.lite:
-    latest_version: "015"
+    latest_version: "016"
     versioning_strategy: "literal"
     versions:
+      "016":
+        summary: "- ShNodes: spaceheat.node.gt:303 -> 304"
       "015":
         summary: "- Tariff: now residential.tou.tariff 000 in place of gw.tou.tariff 000, the full delivery tariff with its windows, seasons, prices and holidays, so a reader prices any hour from the projection alone."
       "014":
@@ -1671,9 +1687,11 @@ types:
         summary: "Registered from the shipped pico wire shape, version 100."
 
   new.command.tree:
-    latest_version: "003"
+    latest_version: "004"
     versioning_strategy: "literal"
     versions:
+      "004":
+        summary: "- ShNodes: spaceheat.node.gt:303 -> 304"
       "003":
         summary: >
           - ShNodes: spaceheat.node.gt:302 -> 303
@@ -1839,9 +1857,11 @@ types:
         summary: "- Initial version. ComponentId, DeviceType (gw1.device.type board kind), optional I2cAddressList (field-chosen addresses, index-aligned with the record's Expanders), DisplayName, HwUid."
 
   scada.control.capabilities:
-    latest_version: "003"
+    latest_version: "004"
     versioning_strategy: "literal"
     versions:
+      "004":
+        summary: "- RelayNodes, DacNodes, CommandNodes: spaceheat.node.gt:303 -> 304"
       "003":
         summary: >
           - CommandInterfaces[]: gw.command.interface 000 -> 001
@@ -2028,9 +2048,11 @@ types:
         summary: "Historical back-fill from S3 wire evidence (gwproto era). As v002 but without LatestStateList (readings only). Authored as the shape carried from 2024-03-06 on; the earlier nested-Snapshot shape under the same version label predates the S3 archive."
 
   spaceheat.node.gt:
-    latest_version: "303"
+    latest_version: "304"
     versioning_strategy: "literal"
     versions:
+      "304":
+        summary: "- ActorClass: gw1.actor.class:014 -> 015 (adds I2cCtReader)"
       "303":
         summary: "- ActorClass: gw1.actor.class:013 -> 014 (adds FiveVBoss)"
       "302":
@@ -2423,6 +2445,9 @@ enums:
     enum_type: "versioned"
     note: "This enum is versioned; new versions are additive only."
     versions:
+      "015":
+        added_values:
+          - "I2cCtReader"
       "014":
         added_values:
           - "FiveVBoss"

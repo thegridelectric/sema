@@ -9,8 +9,8 @@ from sema.runtime.types.layout_lite import LayoutLite
 from tests.runtime.refusal import example
 
 
-def test_layout_lite_latest_version_is_015() -> None:
-    assert LayoutLite.version_value() == "015"
+def test_layout_lite_latest_version_is_016() -> None:
+    assert LayoutLite.version_value() == "016"
 
 
 def test_real_beech_v011_to_latest_requires_context() -> None:

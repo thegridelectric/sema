@@ -10,11 +10,11 @@ from sema.runtime.property_format import UTCMilliseconds
 from sema.runtime.property_format import UUID4Str
 from sema.runtime.property_format import UtcIso8601Seconds
 from sema.runtime.types.gw_house_operating_status import GwHouseOperatingStatus
-from sema.runtime.types.layout_lite import LayoutLite
 from sema.runtime.types.old_versions.layout_lite_011 import LayoutLite011
 from sema.runtime.types.old_versions.layout_lite_012 import LayoutLite012
 from sema.runtime.types.old_versions.layout_lite_013 import LayoutLite013
 from sema.runtime.types.old_versions.layout_lite_014 import LayoutLite014
+from sema.runtime.types.old_versions.layout_lite_015 import LayoutLite015
 
 
 class GwHouseSummary(SemaType):
@@ -29,7 +29,7 @@ class GwHouseSummary(SemaType):
         | LayoutLite012
         | LayoutLite013
         | LayoutLite014
-        | LayoutLite
+        | LayoutLite015
         | None
     ) = None
     operating_status: GwHouseOperatingStatus | None = None
