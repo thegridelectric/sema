@@ -9,7 +9,7 @@
 
 metadata:
   registry_version: '1.0'
-  last_updated: '2026-12-14T14:00:00Z'
+  last_updated: '2026-12-15T20:55:00Z'
   maintainer: gridworks-energy
 formats:
   decimal.digit:
@@ -1670,13 +1670,29 @@ types:
           - utc.milliseconds
           - uuid4.str
   async.btu.params:
-    latest_version: '110'
+    latest_version: '120'
     owner: gridworks-energy
     versioning_strategy: literal
     description: 'The params handshake between an async-btu pico and its scada: the
       pico posts its parameters at boot and the scada answers with the values to run
       with.'
     versions:
+      '120':
+        schema_url: https://schemas.electricity.works/types/async.btu.params/120
+        created: '2026-12-15T20:50:00Z'
+        status: staging
+        summary: '- ReadCtVoltage, CtChannelName, AsyncCaptureDeltaCtVoltsX100: remove
+          (120 reads the CT as RMS currents, not a peak voltage) - ReadCt: add - CtFundamentalChannelName,
+          CtPlainChannelName, MainsHz, CtRatio, CtPrimaryTurns, CtBurdenOhms, CtGainX1000,
+          AsyncCaptureDeltaCtMicroAmps: add, present iff ReadCt'
+        direct_dependencies:
+          structural:
+          - firmware.commit
+          - mac.address
+          - pico.board.variant:000
+          - positive.float
+          - positive.int
+          - spaceheat.name
       '110':
         schema_url: https://schemas.electricity.works/types/async.btu.params/110
         created: '2026-09-21T19:50:00Z'
@@ -4043,7 +4059,7 @@ types:
     versions:
       '000':
         schema_url: https://schemas.electricity.works/types/gw.house0.layout/000
-        created: '2026-12-14T14:00:00Z'
+        created: '2026-12-15T20:55:00Z'
         status: staging
         summary: 'The complete deployable artifact for a House0-fleet home: every
           collection and Hydronic required. The word MEANS has-a-siegenthaler-loop
@@ -4108,7 +4124,7 @@ types:
     versions:
       '000':
         schema_url: https://schemas.electricity.works/types/gw.house0.no.sieg/000
-        created: '2026-12-14T14:00:00Z'
+        created: '2026-12-15T20:55:00Z'
         status: staging
         summary: 'The complete deployable artifact for a House0-fleet home with no
           Siegenthaler loop (elm, fir, oak): every collection and Hydronic required.
@@ -4267,7 +4283,7 @@ types:
     versions:
       '000':
         schema_url: https://schemas.electricity.works/types/gw.katahdin.layout/000
-        created: '2026-12-14T14:00:00Z'
+        created: '2026-12-15T20:55:00Z'
         status: staging
         summary: 'The complete deployable artifact for a Katahdin home (schematic
           D1116): monobloc heat pump, plate heat exchanger, secondary pump, a water
@@ -4371,7 +4387,7 @@ types:
     versions:
       '000':
         schema_url: https://schemas.electricity.works/types/gw.nolan.layout/000
-        created: '2026-12-14T14:00:00Z'
+        created: '2026-12-15T20:55:00Z'
         status: staging
         summary: 'The complete deployable artifact for a Nolan home: monobloc heat
           pump, one store tank, the gw108 board. Components are the cac-free DeviceType
@@ -7004,7 +7020,7 @@ types:
     versions:
       '000':
         schema_url: https://schemas.electricity.works/types/pico.btu.meter.component.gt/000
-        created: '2026-09-21T19:50:00Z'
+        created: '2026-12-15T20:55:00Z'
         status: staging
         summary: 'Initial Sema version (flattened from the scada PicoBtuMeterComponentGt
           runtime). ComponentAttributeClassId (cac UUID) -> DeviceType (gw1.device.type
@@ -7019,6 +7035,7 @@ types:
           - pascal.case
           - pico.board.variant:000
           - positive.float
+          - positive.int
           - spaceheat.name
           - temp.calc.method:000
           - uuid4.str

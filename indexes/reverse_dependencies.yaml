@@ -1417,6 +1417,7 @@ enums:
       used_by:
       - async.btu.params:100
       - async.btu.params:110
+      - async.btu.params:120
       - flow.hall.params:200
       - flow.hall.params:210
       - pico.btu.meter.component.gt:000
@@ -1580,6 +1581,7 @@ formats:
   firmware.commit:
     used_by:
     - async.btu.params:110
+    - async.btu.params:120
     - flow.hall.params:210
     - tank.module.params:210
   git.commit:
@@ -1818,6 +1820,7 @@ formats:
   mac.address:
     used_by:
     - async.btu.params:110
+    - async.btu.params:120
     - hubitat.gt:000
     - tank.module.params:210
   market.slot.name:
@@ -1967,6 +1970,7 @@ formats:
     - async.btu.params:000
     - async.btu.params:100
     - async.btu.params:110
+    - async.btu.params:120
     - gw.channel.gap.stats:000
     - gw.channel.jump.stats:000
     - gw.operational.params:000
@@ -1985,6 +1989,7 @@ formats:
     - async.btu.params:000
     - async.btu.params:100
     - async.btu.params:110
+    - async.btu.params:120
     - capture.tuning:000
     - channel.config:000
     - channel.config:001
@@ -2073,6 +2078,7 @@ formats:
     - layout.lite:010
     - layout.lite:011
     - layout.lite:012
+    - pico.btu.meter.component.gt:000
     - pico.tank.module.component.gt:000
     - pico.tank.module.component.gt:010
     - pico.tank.module.component.gt:011
@@ -2113,6 +2119,7 @@ formats:
     - async.btu.params:000
     - async.btu.params:100
     - async.btu.params:110
+    - async.btu.params:120
     - baseurl.failure.alert:100
     - capture.tuning:000
     - channel.config:000

@@ -17,31 +17,30 @@ def test_default_loads() -> None:
     decoded = default_codec.from_dict(_load_fixture("default.json"))
 
     assert isinstance(decoded, PicoBtuMeterComponentGt)
-    assert decoded.read_ct_voltage is False
+    assert decoded.read_ct is False
 
 
 def test_ct_on_loads() -> None:
     decoded = default_codec.from_dict(_load_fixture("ct_on.json"))
 
     assert isinstance(decoded, PicoBtuMeterComponentGt)
-    assert decoded.read_ct_voltage is True
+    assert decoded.read_ct is True
+    assert decoded.ct_burden_ohms == 470
 
 
 def test_every_axiom_has_a_mutation() -> None:
     assert axioms("pico.btu.meter.component.gt", "000") == {1: [], 2: []}
 
 
-def test_axiom_1_refuses_read_ct_voltage_without_ct_volts_delta() -> None:
+def test_axiom_1_refuses_read_ct_without_ct_fields() -> None:
     def mutate(p: dict) -> None:
-        p["ReadCtVoltage"] = True
-        p["CtChannelName"] = "hp-ct-volts"
+        p["ReadCt"] = True
 
     assert_refused(default_codec, mutated(EXAMPLE, mutate), 1)
 
 
-def test_axiom_2_refuses_read_ct_voltage_without_ct_channel_name() -> None:
-    def mutate(p: dict) -> None:
-        p["ReadCtVoltage"] = True
-        p["AsyncCaptureDeltaCtVoltsX100"] = 50
+def test_axiom_2_refuses_mains_hz_other_than_50_or_60() -> None:
+    fixture = _load_fixture("ct_on.json")
+    fixture["MainsHz"] = 400
 
-    assert_refused(default_codec, mutated(EXAMPLE, mutate), 2)
+    assert_refused(default_codec, fixture, 2)

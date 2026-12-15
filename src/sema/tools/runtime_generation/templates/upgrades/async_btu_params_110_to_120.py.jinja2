@@ -1,0 +1,20 @@
+    def upgrade(self) -> "{{ async_btu_params_120_class_name }}":
+        """
+        - ReadCtVoltage, CtChannelName, AsyncCaptureDeltaCtVoltsX100: remove (120 reads the CT as RMS currents, not a peak voltage)
+        - ReadCt: add
+        - CtFundamentalChannelName, CtPlainChannelName, MainsHz, CtRatio, CtPrimaryTurns, CtBurdenOhms, CtGainX1000, AsyncCaptureDeltaCtMicroAmps: add, present iff ReadCt
+        """
+        if self.read_ct_voltage:
+            raise SemaType.upgrade_requires_context(
+                "{{ async_btu_params_110_class_name }} cannot be upgraded to "
+                "{{ async_btu_params_120_class_name }} while ReadCtVoltage is true: v120 "
+                "reads the CT with its ratio, turns, burden, gain and mains frequency, "
+                "which only the layout knows, and they SHALL NOT be fabricated."
+            )
+        data = self.model_dump()
+        del data["read_ct_voltage"]
+        data.pop("ct_channel_name", None)
+        data.pop("async_capture_delta_ct_volts_x100", None)
+        data["read_ct"] = False
+        data["version"] = "120"
+        return {{ async_btu_params_120_class_name }}.model_validate(data)

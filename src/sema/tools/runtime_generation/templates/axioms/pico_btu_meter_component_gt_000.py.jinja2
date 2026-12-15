@@ -1,25 +1,41 @@
     @model_validator(mode="after")
     def check_axiom_1(self) -> "{{ pico_btu_meter_component_gt_000_class_name }}":
         """
-        Axiom 1: ReadCtVoltageIffCtVoltsDelta
-        ReadCtVoltage SHALL be true iff AsyncCaptureDeltaCtVoltsX100 is present.
+        Axiom 1: ReadCtIffCtFields
+        ReadCt SHALL be true iff CtFundamentalChannelName, CtPlainChannelName, MainsHz,
+        CtRatio, CtPrimaryTurns, CtBurdenOhms, CtGainX1000 and AsyncCaptureDeltaCtMicroAmps
+        are all present; ReadCt SHALL be false iff all eight are absent.
         """
-        if bool(self.read_ct_voltage) != (self.async_capture_delta_ct_volts_x100 is not None):
+        present = [
+            self.ct_fundamental_channel_name is not None,
+            self.ct_plain_channel_name is not None,
+            self.mains_hz is not None,
+            self.ct_ratio is not None,
+            self.ct_primary_turns is not None,
+            self.ct_burden_ohms is not None,
+            self.ct_gain_x1000 is not None,
+            self.async_capture_delta_ct_micro_amps is not None,
+        ]
+        if self.read_ct and not all(present):
             raise ValueError(
-                "Axiom 1: ReadCtVoltage must be true exactly when "
-                "AsyncCaptureDeltaCtVoltsX100 is present."
+                "Axiom 1: ReadCt is true, so CtFundamentalChannelName, CtPlainChannelName, "
+                "MainsHz, CtRatio, CtPrimaryTurns, CtBurdenOhms, CtGainX1000 and "
+                "AsyncCaptureDeltaCtMicroAmps must all be present."
+            )
+        if not self.read_ct and any(present):
+            raise ValueError(
+                "Axiom 1: ReadCt is false, so CtFundamentalChannelName, CtPlainChannelName, "
+                "MainsHz, CtRatio, CtPrimaryTurns, CtBurdenOhms, CtGainX1000 and "
+                "AsyncCaptureDeltaCtMicroAmps must all be absent."
             )
         return self
 
     @model_validator(mode="after")
     def check_axiom_2(self) -> "{{ pico_btu_meter_component_gt_000_class_name }}":
         """
-        Axiom 2: ReadCtVoltageIffCtChannelName
-        ReadCtVoltage SHALL be true iff CtChannelName is present.
+        Axiom 2: MainsHzIsFiftyOrSixty
+        MainsHz, when present, SHALL be 50 or 60.
         """
-        if bool(self.read_ct_voltage) != (self.ct_channel_name is not None):
-            raise ValueError(
-                "Axiom 2: ReadCtVoltage must be true exactly when "
-                "CtChannelName is present."
-            )
+        if self.mains_hz is not None and self.mains_hz not in (50, 60):
+            raise ValueError(f"Axiom 2: MainsHz must be 50 or 60, got {self.mains_hz}.")
         return self

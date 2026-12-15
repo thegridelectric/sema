@@ -32,9 +32,14 @@ types:
         summary: "Initial Sema version"
 
   async.btu.params:
-    latest_version: "110"
+    latest_version: "120"
     versioning_strategy: "literal"
     versions:
+      "120":
+        summary: >
+          - ReadCtVoltage, CtChannelName, AsyncCaptureDeltaCtVoltsX100: remove (120 reads the CT as RMS currents, not a peak voltage)
+          - ReadCt: add
+          - CtFundamentalChannelName, CtPlainChannelName, MainsHz, CtRatio, CtPrimaryTurns, CtBurdenOhms, CtGainX1000, AsyncCaptureDeltaCtMicroAmps: add, present iff ReadCt
       "110":
         summary: >
           - FirmwareCommit: add

@@ -5,7 +5,7 @@ from sema.runtime.enums import PicoBoardVariant
 from sema.runtime.property_format import PositiveFloat
 from sema.runtime.property_format import PositiveInt
 from sema.runtime.property_format import SpaceheatName
-from sema.runtime.types.async_btu_params import AsyncBtuParams
+from sema.runtime.types.old_versions.async_btu_params_110 import AsyncBtuParams110
 
 
 class AsyncBtuParams100(SemaType):
@@ -48,7 +48,7 @@ class AsyncBtuParams100(SemaType):
             )
         return self
 
-    def upgrade(self) -> AsyncBtuParams:
+    def upgrade(self) -> AsyncBtuParams110:
         """
         - FirmwareCommit: add
         - MacAddress: add
@@ -57,7 +57,7 @@ class AsyncBtuParams100(SemaType):
         """
         raise SemaType.upgrade_requires_context(
             "AsyncBtuParams100 cannot be upgraded to "
-            "AsyncBtuParams without context: v110 adds "
+            "AsyncBtuParams110 without context: v110 adds "
             "FirmwareCommit and MacAddress, which only the posting pico knows, and they SHALL "
             "NOT be fabricated."
         )

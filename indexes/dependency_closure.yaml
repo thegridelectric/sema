@@ -73,6 +73,17 @@ types:
       - spaceheat.name
       types: []
       versionless_types: []
+    '120':
+      enums:
+      - pico.board.variant:000
+      formats:
+      - firmware.commit
+      - mac.address
+      - positive.float
+      - positive.int
+      - spaceheat.name
+      types: []
+      versionless_types: []
   atn.bid:
     '001':
       enums:
@@ -4306,6 +4317,7 @@ types:
       formats:
       - pascal.case
       - positive.float
+      - positive.int
       - spaceheat.name
       - uuid4.str
       types: []

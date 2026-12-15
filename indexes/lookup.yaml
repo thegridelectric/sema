@@ -37,9 +37,10 @@ types:
     versions:
       '000': definitions/types/analog.dispatch/000.yaml
   async.btu.params:
-    latest_version: '110'
+    latest_version: '120'
     versioning_strategy: literal
     versions:
+      '120': definitions/types/async.btu.params/120.yaml
       '110': definitions/types/async.btu.params/110.yaml
       '100': definitions/types/async.btu.params/100.yaml
       '000': definitions/types/async.btu.params/000.yaml
