@@ -511,9 +511,10 @@ types:
     versions:
       '000': definitions/types/gw.house.operating.status/000.yaml
   gw.house.summary:
-    latest_version: '004'
+    latest_version: '005'
     versioning_strategy: literal
     versions:
+      '005': definitions/types/gw.house.summary/005.yaml
       '004': definitions/types/gw.house.summary/004.yaml
       '003': definitions/types/gw.house.summary/003.yaml
       '002': definitions/types/gw.house.summary/002.yaml

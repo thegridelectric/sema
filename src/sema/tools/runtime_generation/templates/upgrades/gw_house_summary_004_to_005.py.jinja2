@@ -1,0 +1,7 @@
+    def upgrade(self) -> {{ gw_house_summary_005_class_name }}:
+        """
+        Layout accepts layout.lite 016.
+        """
+        data = self.model_dump()
+        data["version"] = "005"
+        return {{ gw_house_summary_005_class_name }}.model_validate(data)

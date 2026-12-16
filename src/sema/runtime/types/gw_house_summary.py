@@ -10,6 +10,7 @@ from sema.runtime.property_format import UTCMilliseconds
 from sema.runtime.property_format import UUID4Str
 from sema.runtime.property_format import UtcIso8601Seconds
 from sema.runtime.types.gw_house_operating_status import GwHouseOperatingStatus
+from sema.runtime.types.layout_lite import LayoutLite
 from sema.runtime.types.old_versions.layout_lite_011 import LayoutLite011
 from sema.runtime.types.old_versions.layout_lite_012 import LayoutLite012
 from sema.runtime.types.old_versions.layout_lite_013 import LayoutLite013
@@ -18,7 +19,7 @@ from sema.runtime.types.old_versions.layout_lite_015 import LayoutLite015
 
 
 class GwHouseSummary(SemaType):
-    """Sema: https://schemas.electricity.works/types/gw.house.summary/004"""
+    """Sema: https://schemas.electricity.works/types/gw.house.summary/005"""
 
     role: GwDashboardRole
     ta_g_node_id: UUID4Str
@@ -30,6 +31,7 @@ class GwHouseSummary(SemaType):
         | LayoutLite013
         | LayoutLite014
         | LayoutLite015
+        | LayoutLite
         | None
     ) = None
     operating_status: GwHouseOperatingStatus | None = None
@@ -40,7 +42,7 @@ class GwHouseSummary(SemaType):
     scada_commit_standing: GwCommitStanding | None = None
     send_time_ms: UTCMilliseconds
     type_name: Literal["gw.house.summary"] = "gw.house.summary"
-    version: Literal["004"] = "004"
+    version: Literal["005"] = "005"
 
     @model_validator(mode="after")
     def check_axiom_1(self) -> "GwHouseSummary":
