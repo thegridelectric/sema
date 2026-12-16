@@ -1,0 +1,7 @@
+    def upgrade(self) -> "{{ pico_heartbeat_001_class_name }}":
+        """
+        - RssiDbm: add, optional (the WiFi link's signal strength; absent on a wired link)
+        """
+        data = self.model_dump()
+        data["version"] = "001"
+        return {{ pico_heartbeat_001_class_name }}.model_validate(data)

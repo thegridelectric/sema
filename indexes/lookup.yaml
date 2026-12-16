@@ -1092,9 +1092,10 @@ types:
       '001': definitions/types/pico.flow.module.component.gt/001.yaml
       '000': definitions/types/pico.flow.module.component.gt/000.yaml
   pico.heartbeat:
-    latest_version: '000'
+    latest_version: '001'
     versioning_strategy: literal
     versions:
+      '001': definitions/types/pico.heartbeat/001.yaml
       '000': definitions/types/pico.heartbeat/000.yaml
   pico.tank.module.component.gt:
     latest_version: '012'

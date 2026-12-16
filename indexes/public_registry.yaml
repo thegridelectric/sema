@@ -9,7 +9,7 @@
 
 metadata:
   registry_version: '1.0'
-  last_updated: '2026-12-15T20:55:00Z'
+  last_updated: '2026-12-16T10:45:00Z'
   maintainer: gridworks-energy
 formats:
   decimal.digit:
@@ -7076,12 +7076,22 @@ types:
           - spaceheat.name
           - uuid4.str
   pico.heartbeat:
-    latest_version: '000'
+    latest_version: '001'
     owner: gridworks-energy
     versioning_strategy: literal
     description: 'A pico''s periodic sign of life to its scada: uptime and why it
       last booted.'
     versions:
+      '001':
+        schema_url: https://schemas.electricity.works/types/pico.heartbeat/001
+        created: '2026-12-16T10:45:00Z'
+        status: staging
+        summary: '- RssiDbm: add, optional (the WiFi link''s signal strength; absent
+          on a wired link)'
+        direct_dependencies:
+          structural:
+          - non.negative.int
+          - pico.reset.cause:000
       '000':
         schema_url: https://schemas.electricity.works/types/pico.heartbeat/000
         created: '2026-10-14T18:55:00Z'

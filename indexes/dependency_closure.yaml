@@ -4355,6 +4355,13 @@ types:
       - non.negative.int
       types: []
       versionless_types: []
+    '001':
+      enums:
+      - pico.reset.cause:000
+      formats:
+      - non.negative.int
+      types: []
+      versionless_types: []
   pico.tank.module.component.gt:
     '000':
       enums:

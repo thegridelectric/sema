@@ -1743,9 +1743,11 @@ types:
         summary: "Initial Sema version"
 
   pico.heartbeat:
-    latest_version: "000"
+    latest_version: "001"
     versioning_strategy: "literal"
     versions:
+      "001":
+        summary: "- RssiDbm: add, optional (the WiFi link's signal strength; absent on a wired link)"
       "000":
         summary: "Initial Sema version."
 

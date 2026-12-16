@@ -1434,6 +1434,7 @@ enums:
     '000':
       used_by:
       - pico.heartbeat:000
+      - pico.heartbeat:001
   price.component.name:
     '000':
       used_by:
@@ -1917,6 +1918,7 @@ formats:
     - i2c.write.reg:000
     - i2c.write.reg:001
     - pico.heartbeat:000
+    - pico.heartbeat:001
     - scada.board.component.gt:000
     - zero.ten.power.on:000
   pascal.case:
