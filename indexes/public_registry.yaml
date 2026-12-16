@@ -9,7 +9,7 @@
 
 metadata:
   registry_version: '1.0'
-  last_updated: '2026-12-16T10:45:00Z'
+  last_updated: '2026-12-16T16:55:00Z'
   maintainer: gridworks-energy
 formats:
   decimal.digit:
@@ -4059,7 +4059,7 @@ types:
     versions:
       '000':
         schema_url: https://schemas.electricity.works/types/gw.house0.layout/000
-        created: '2026-12-15T20:55:00Z'
+        created: '2026-12-16T16:55:00Z'
         status: staging
         summary: 'The complete deployable artifact for a House0-fleet home: every
           collection and Hydronic required. The word MEANS has-a-siegenthaler-loop
@@ -4124,7 +4124,7 @@ types:
     versions:
       '000':
         schema_url: https://schemas.electricity.works/types/gw.house0.no.sieg/000
-        created: '2026-12-15T20:55:00Z'
+        created: '2026-12-16T16:55:00Z'
         status: staging
         summary: 'The complete deployable artifact for a House0-fleet home with no
           Siegenthaler loop (elm, fir, oak): every collection and Hydronic required.
@@ -4283,7 +4283,7 @@ types:
     versions:
       '000':
         schema_url: https://schemas.electricity.works/types/gw.katahdin.layout/000
-        created: '2026-12-15T20:55:00Z'
+        created: '2026-12-16T16:55:00Z'
         status: staging
         summary: 'The complete deployable artifact for a Katahdin home (schematic
           D1116): monobloc heat pump, plate heat exchanger, secondary pump, a water
@@ -4387,7 +4387,7 @@ types:
     versions:
       '000':
         schema_url: https://schemas.electricity.works/types/gw.nolan.layout/000
-        created: '2026-12-15T20:55:00Z'
+        created: '2026-12-16T16:55:00Z'
         status: staging
         summary: 'The complete deployable artifact for a Nolan home: monobloc heat
           pump, one store tank, the gw108 board. Components are the cac-free DeviceType
@@ -7020,7 +7020,7 @@ types:
     versions:
       '000':
         schema_url: https://schemas.electricity.works/types/pico.btu.meter.component.gt/000
-        created: '2026-12-15T20:55:00Z'
+        created: '2026-12-16T16:55:00Z'
         status: staging
         summary: 'Initial Sema version (flattened from the scada PicoBtuMeterComponentGt
           runtime). ComponentAttributeClassId (cac UUID) -> DeviceType (gw1.device.type

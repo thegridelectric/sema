@@ -17,5 +17,6 @@
   "PicoBoardVariant": "PicoRaspberryWifi2040",
   "TypeName": "pico.btu.meter.component.gt",
   "Version": "000",
+  "ReadTemps": true,
   "ReadCt": false
 }

@@ -4,8 +4,8 @@ $id: "https://schemas.electricity.works/types/pico.btu.meter.component.gt/000"
 title: "pico.btu.meter.component.gt"
 type: object
 description: >
-  A Pico BTU-meter component (one installed device instance): a flow meter plus hot
-  and cold thermistors (and optionally a CT on a circulator's supply) that a Pico
+  A Pico BTU-meter component (one installed device instance): a flow meter, and
+  optionally hot and cold thermistors and a CT on a circulator's supply, that a Pico
   samples to compute thermal power. Flat — the shared component fields are spelled out here.
 
 properties:
@@ -41,6 +41,11 @@ properties:
     $ref: "https://schemas.electricity.works/formats/spaceheat.name"
     description: >
       Channel name for the RMS of all the AC in the CT current.
+
+  ReadTemps:
+    type: boolean
+    description: >
+      Whether the pico reads its hot and cold thermistors.
 
   ReadCt:
     type: boolean
@@ -135,18 +140,14 @@ required:
   - DeviceType
   - SerialNumber
   - FlowChannelName
-  - HotChannelName
-  - ColdChannelName
+  - ReadTemps
   - ReadCt
   - SendHz
   - FlowMeterType
   - HzCalcMethod
-  - TempCalcMethod
   - GpmFromHzMethod
-  - ThermistorBeta
   - GallonsPerPulse
   - AsyncCaptureDeltaGpmX100
-  - AsyncCaptureDeltaCelsiusX100
   - PicoBoardVariant
   - TypeName
   - Version
@@ -162,6 +163,7 @@ examples:
       "FlowChannelName": "scada",
       "HotChannelName": "scada",
       "ColdChannelName": "scada",
+      "ReadTemps": true,
       "ReadCt": false,
       "SendHz": false,
       "FlowMeterType": "MakeModel",
@@ -190,6 +192,12 @@ x-gridworks:
       name: "MainsHzIsFiftyOrSixty"
       statement: >
         MainsHz, when present, SHALL be 50 or 60.
+    - number: 3
+      name: "ReadTempsIffTemperatureFields"
+      statement: >
+        ReadTemps SHALL be true iff HotChannelName, ColdChannelName, TempCalcMethod,
+        ThermistorBeta and AsyncCaptureDeltaCelsiusX100 are all present; ReadTemps SHALL
+        be false iff all five are absent.
 
   extended_description: >
     `DeviceType` and `FlowMeterType` are open `pascal.case` strings. The device-type

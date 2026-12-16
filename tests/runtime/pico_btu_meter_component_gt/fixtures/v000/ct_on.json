@@ -17,6 +17,7 @@
   "PicoBoardVariant": "PicoRaspberryWifi2040",
   "TypeName": "pico.btu.meter.component.gt",
   "Version": "000",
+  "ReadTemps": true,
   "ReadCt": true,
   "CtFundamentalChannelName": "primary-pump-fundamental",
   "CtPlainChannelName": "primary-pump-plain",

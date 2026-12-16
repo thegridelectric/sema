@@ -19,10 +19,11 @@ class PicoBtuMeterComponentGt(SemaType):
     device_type: PascalCase
     serial_number: str
     flow_channel_name: SpaceheatName
-    hot_channel_name: SpaceheatName
-    cold_channel_name: SpaceheatName
+    hot_channel_name: SpaceheatName | None = None
+    cold_channel_name: SpaceheatName | None = None
     ct_fundamental_channel_name: SpaceheatName | None = None
     ct_plain_channel_name: SpaceheatName | None = None
+    read_temps: bool
     read_ct: bool
     mains_hz: PositiveInt | None = None
     ct_ratio: PositiveInt | None = None
@@ -32,12 +33,12 @@ class PicoBtuMeterComponentGt(SemaType):
     send_hz: bool
     flow_meter_type: PascalCase
     hz_calc_method: HzCalcMethod
-    temp_calc_method: TempCalcMethod
+    temp_calc_method: TempCalcMethod | None = None
     gpm_from_hz_method: GpmFromHzMethod
-    thermistor_beta: StrictInt
+    thermistor_beta: StrictInt | None = None
     gallons_per_pulse: PositiveFloat
     async_capture_delta_gpm_x100: StrictInt
-    async_capture_delta_celsius_x100: StrictInt
+    async_capture_delta_celsius_x100: StrictInt | None = None
     async_capture_delta_ct_micro_amps: PositiveInt | None = None
     display_name: str | None = None
     hw_uid: str | None = None
@@ -86,4 +87,33 @@ class PicoBtuMeterComponentGt(SemaType):
         """
         if self.mains_hz is not None and self.mains_hz not in (50, 60):
             raise ValueError(f"Axiom 2: MainsHz must be 50 or 60, got {self.mains_hz}.")
+        return self
+
+    @model_validator(mode="after")
+    def check_axiom_3(self) -> "PicoBtuMeterComponentGt":
+        """
+        Axiom 3: ReadTempsIffTemperatureFields
+        ReadTemps SHALL be true iff HotChannelName, ColdChannelName, TempCalcMethod,
+        ThermistorBeta and AsyncCaptureDeltaCelsiusX100 are all present; ReadTemps SHALL
+        be false iff all five are absent.
+        """
+        present = [
+            self.hot_channel_name is not None,
+            self.cold_channel_name is not None,
+            self.temp_calc_method is not None,
+            self.thermistor_beta is not None,
+            self.async_capture_delta_celsius_x100 is not None,
+        ]
+        if self.read_temps and not all(present):
+            raise ValueError(
+                "Axiom 3: ReadTemps is true, so HotChannelName, ColdChannelName, "
+                "TempCalcMethod, ThermistorBeta and AsyncCaptureDeltaCelsiusX100 must all "
+                "be present."
+            )
+        if not self.read_temps and any(present):
+            raise ValueError(
+                "Axiom 3: ReadTemps is false, so HotChannelName, ColdChannelName, "
+                "TempCalcMethod, ThermistorBeta and AsyncCaptureDeltaCelsiusX100 must all "
+                "be absent."
+            )
         return self
