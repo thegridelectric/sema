@@ -1,0 +1,26 @@
+    def upgrade(self) -> "{{ pico_btu_meter_component_gt_001_class_name }}":
+        """
+        - ReadCtVoltage, CtChannelName, AsyncCaptureDeltaCtVoltsX100: remove (the CT is read as RMS currents, not a peak voltage)
+        - ReadCt: add
+        - CtFundamentalChannelName, CtPlainChannelName, CtDeviceType, MainsHz, CtRatio, CtPrimaryTurns, CtBurdenOhms, CtGainX1000, AsyncCaptureDeltaCtMicroAmps: add, present iff ReadCt
+        - ReadTemps: add
+        - HotChannelName, ColdChannelName, TempCalcMethod, ThermistorBeta, AsyncCaptureDeltaCelsiusX100: now optional, present iff ReadTemps
+        - ReadFlow: add
+        - FlowChannelName, SendHz, FlowMeterType, HzCalcMethod, GpmFromHzMethod, GallonsPerPulse, AsyncCaptureDeltaGpmX100: now optional, present iff ReadFlow
+        """
+        if self.read_ct_voltage:
+            raise SemaType.upgrade_requires_context(
+                "{{ pico_btu_meter_component_gt_000_class_name }} cannot be upgraded to "
+                "{{ pico_btu_meter_component_gt_001_class_name }} while ReadCtVoltage is true: "
+                "001 reads the CT with its device type, ratio, turns, burden, gain and mains "
+                "frequency, which only the installer knows, and they SHALL NOT be fabricated."
+            )
+        data = self.model_dump()
+        del data["read_ct_voltage"]
+        data.pop("ct_channel_name", None)
+        data.pop("async_capture_delta_ct_volts_x100", None)
+        data["read_ct"] = False
+        data["read_temps"] = True
+        data["read_flow"] = True
+        data["version"] = "001"
+        return {{ pico_btu_meter_component_gt_001_class_name }}.model_validate(data)

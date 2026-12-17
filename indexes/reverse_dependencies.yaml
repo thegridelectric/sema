@@ -728,6 +728,12 @@ types:
       - gw.house0.no.sieg:000
       - gw.katahdin.layout:000
       - gw.nolan.layout:000
+    '001':
+      used_by:
+      - gw.house0.layout:000
+      - gw.house0.no.sieg:000
+      - gw.katahdin.layout:000
+      - gw.nolan.layout:000
   pico.flow.module.component.gt:
     '000':
       used_by:
@@ -1063,6 +1069,7 @@ enums:
     '000':
       used_by:
       - pico.btu.meter.component.gt:000
+      - pico.btu.meter.component.gt:001
       - pico.flow.module.component.gt:000
       - pico.flow.module.component.gt:001
       - sim.pico.btu.meter.component.gt:000
@@ -1325,6 +1332,7 @@ enums:
     '001':
       used_by:
       - pico.btu.meter.component.gt:000
+      - pico.btu.meter.component.gt:001
       - pico.flow.module.component.gt:000
       - pico.flow.module.component.gt:001
       - sim.pico.btu.meter.component.gt:000
@@ -1421,6 +1429,7 @@ enums:
       - flow.hall.params:200
       - flow.hall.params:210
       - pico.btu.meter.component.gt:000
+      - pico.btu.meter.component.gt:001
       - pico.flow.module.component.gt:001
       - pico.tank.module.component.gt:012
       - tank.module.params:200
@@ -1530,6 +1539,7 @@ enums:
       used_by:
       - i2c.thermistor.reader.component.gt:000
       - pico.btu.meter.component.gt:000
+      - pico.btu.meter.component.gt:001
       - pico.tank.module.component.gt:000
       - pico.tank.module.component.gt:010
       - pico.tank.module.component.gt:011
@@ -1926,6 +1936,7 @@ formats:
     - ads.channel.config:000
     - ads111x.based.component.gt:000
     - ads111x.based.device.type.gt:000
+    - async.btu.params:120
     - device.component.gt:000
     - dfr.component.gt:000
     - electric.meter.component.gt:001
@@ -1959,6 +1970,7 @@ formats:
     - i2c.write.reg:001
     - operating.state.sequence:000
     - pico.btu.meter.component.gt:000
+    - pico.btu.meter.component.gt:001
     - pico.flow.module.component.gt:001
     - pico.tank.module.component.gt:012
     - scada.board.component.gt:000
@@ -1982,6 +1994,7 @@ formats:
     - i2c.ct.interface.capability:000
     - i2c.thermistor.interface.capability:000
     - pico.btu.meter.component.gt:000
+    - pico.btu.meter.component.gt:001
     - sim.pico.btu.meter.component.gt:000
     - tou.delivery.price:000
   positive.int:
@@ -2080,7 +2093,7 @@ formats:
     - layout.lite:010
     - layout.lite:011
     - layout.lite:012
-    - pico.btu.meter.component.gt:000
+    - pico.btu.meter.component.gt:001
     - pico.tank.module.component.gt:000
     - pico.tank.module.component.gt:010
     - pico.tank.module.component.gt:011
@@ -2195,6 +2208,7 @@ formats:
     - new.code:100
     - operating.state.sequence:000
     - pico.btu.meter.component.gt:000
+    - pico.btu.meter.component.gt:001
     - pico.flow.module.component.gt:000
     - pico.flow.module.component.gt:001
     - relay.actor.config:001
@@ -2578,6 +2592,7 @@ formats:
     - layout.lite:016
     - market.product:000
     - pico.btu.meter.component.gt:000
+    - pico.btu.meter.component.gt:001
     - pico.flow.module.component.gt:000
     - pico.flow.module.component.gt:001
     - pico.tank.module.component.gt:000

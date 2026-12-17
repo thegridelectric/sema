@@ -1,0 +1,20 @@
+{
+  "ComponentId": "7fc24a16-37e6-442b-83cb-9b5be5a3cce9",
+  "DeviceType": "Gw101",
+  "SerialNumber": "example",
+  "ReadFlow": false,
+  "ReadTemps": false,
+  "ReadCt": true,
+  "PicoBoardVariant": "PicoRaspberryWifi2040",
+  "TypeName": "pico.btu.meter.component.gt",
+  "Version": "001",
+  "CtFundamentalChannelName": "primary-pump-fundamental",
+  "CtPlainChannelName": "primary-pump-plain",
+  "CtDeviceType": "YhdcSct006",
+  "MainsHz": 60,
+  "CtRatio": 800,
+  "CtPrimaryTurns": 1,
+  "CtBurdenOhms": 470,
+  "CtGainX1000": 1000,
+  "AsyncCaptureDeltaCtMicroAmps": 20000
+}

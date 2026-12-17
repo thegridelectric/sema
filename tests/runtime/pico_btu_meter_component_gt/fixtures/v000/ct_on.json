@@ -5,6 +5,7 @@
   "FlowChannelName": "scada",
   "HotChannelName": "scada",
   "ColdChannelName": "scada",
+  "ReadCtVoltage": true,
   "SendHz": false,
   "FlowMeterType": "MakeModel",
   "HzCalcMethod": "BasicExpWeightedAvg",
@@ -17,14 +18,6 @@
   "PicoBoardVariant": "PicoRaspberryWifi2040",
   "TypeName": "pico.btu.meter.component.gt",
   "Version": "000",
-  "ReadTemps": true,
-  "ReadCt": true,
-  "CtFundamentalChannelName": "primary-pump-fundamental",
-  "CtPlainChannelName": "primary-pump-plain",
-  "MainsHz": 60,
-  "CtRatio": 2000,
-  "CtPrimaryTurns": 1,
-  "CtBurdenOhms": 470,
-  "CtGainX1000": 1000,
-  "AsyncCaptureDeltaCtMicroAmps": 20000
+  "CtChannelName": "hp-ct-volts",
+  "AsyncCaptureDeltaCtVoltsX100": 50
 }

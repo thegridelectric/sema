@@ -9,7 +9,7 @@
 
 metadata:
   registry_version: '1.0'
-  last_updated: '2026-12-16T16:55:00Z'
+  last_updated: '2026-12-17T09:00:00Z'
   maintainer: gridworks-energy
 formats:
   decimal.digit:
@@ -1683,12 +1683,15 @@ types:
         status: staging
         summary: '- ReadCtVoltage, CtChannelName, AsyncCaptureDeltaCtVoltsX100: remove
           (120 reads the CT as RMS currents, not a peak voltage) - ReadCt: add - CtFundamentalChannelName,
-          CtPlainChannelName, MainsHz, CtRatio, CtPrimaryTurns, CtBurdenOhms, CtGainX1000,
-          AsyncCaptureDeltaCtMicroAmps: add, present iff ReadCt'
+          CtPlainChannelName, CtDeviceType, MainsHz, CtRatio, CtPrimaryTurns, CtBurdenOhms,
+          CtGainX1000, AsyncCaptureDeltaCtMicroAmps: add, present iff ReadCt - ReadFlow:
+          add, true (a 110 pico always has a flow meter) - FlowChannelName, SendHz,
+          GallonsPerPulse, AsyncCaptureDeltaGpmX100: now optional, present iff ReadFlow'
         direct_dependencies:
           structural:
           - firmware.commit
           - mac.address
+          - pascal.case
           - pico.board.variant:000
           - positive.float
           - positive.int
@@ -4059,7 +4062,7 @@ types:
     versions:
       '000':
         schema_url: https://schemas.electricity.works/types/gw.house0.layout/000
-        created: '2026-12-16T16:55:00Z'
+        created: '2026-12-17T08:55:00Z'
         status: staging
         summary: 'The complete deployable artifact for a House0-fleet home: every
           collection and Hydronic required. The word MEANS has-a-siegenthaler-loop
@@ -4095,6 +4098,7 @@ types:
           - i2c.relay.component.gt:000
           - i2c.thermistor.reader.component.gt:000
           - pico.btu.meter.component.gt:000
+          - pico.btu.meter.component.gt:001
           - pico.flow.module.component.gt:001
           - pico.tank.module.component.gt:012
           - scada.board.component.gt:000
@@ -4124,7 +4128,7 @@ types:
     versions:
       '000':
         schema_url: https://schemas.electricity.works/types/gw.house0.no.sieg/000
-        created: '2026-12-16T16:55:00Z'
+        created: '2026-12-17T08:55:00Z'
         status: staging
         summary: 'The complete deployable artifact for a House0-fleet home with no
           Siegenthaler loop (elm, fir, oak): every collection and Hydronic required.
@@ -4168,6 +4172,7 @@ types:
           - i2c.relay.component.gt:000
           - i2c.thermistor.reader.component.gt:000
           - pico.btu.meter.component.gt:000
+          - pico.btu.meter.component.gt:001
           - pico.flow.module.component.gt:001
           - pico.tank.module.component.gt:012
           - scada.board.component.gt:000
@@ -4283,7 +4288,7 @@ types:
     versions:
       '000':
         schema_url: https://schemas.electricity.works/types/gw.katahdin.layout/000
-        created: '2026-12-16T16:55:00Z'
+        created: '2026-12-17T08:55:00Z'
         status: staging
         summary: 'The complete deployable artifact for a Katahdin home (schematic
           D1116): monobloc heat pump, plate heat exchanger, secondary pump, a water
@@ -4327,6 +4332,7 @@ types:
           - i2c.relay.component.gt:000
           - i2c.thermistor.reader.component.gt:000
           - pico.btu.meter.component.gt:000
+          - pico.btu.meter.component.gt:001
           - pico.tank.module.component.gt:012
           - scada.board.component.gt:000
           - sim.pico.btu.meter.component.gt:000
@@ -4387,7 +4393,7 @@ types:
     versions:
       '000':
         schema_url: https://schemas.electricity.works/types/gw.nolan.layout/000
-        created: '2026-12-16T16:55:00Z'
+        created: '2026-12-17T08:55:00Z'
         status: staging
         summary: 'The complete deployable artifact for a Nolan home: monobloc heat
           pump, one store tank, the gw108 board. Components are the cac-free DeviceType
@@ -4419,6 +4425,7 @@ types:
           - i2c.relay.component.gt:000
           - i2c.thermistor.reader.component.gt:000
           - pico.btu.meter.component.gt:000
+          - pico.btu.meter.component.gt:001
           - pico.tank.module.component.gt:012
           - scada.board.component.gt:000
           - sim.pico.btu.meter.component.gt:000
@@ -7012,16 +7019,40 @@ types:
           - spaceheat.name
           - utc.iso8601.millis
   pico.btu.meter.component.gt:
-    latest_version: '000'
+    latest_version: '001'
     owner: gridworks-energy
     versioning_strategy: literal
-    description: 'A Pico BTU-meter component instance: flow meter plus hot/cold thermistors
-      (and optional CT voltage) sampled by a Pico to compute thermal power.'
+    description: 'A Pico BTU-meter component instance: a flow meter, hot/cold thermistors
+      and a circulator CT, each an optional sensor group a Pico samples to compute
+      thermal power.'
     versions:
+      '001':
+        schema_url: https://schemas.electricity.works/types/pico.btu.meter.component.gt/001
+        created: '2026-12-17T08:55:00Z'
+        status: staging
+        summary: '- ReadCtVoltage, CtChannelName, AsyncCaptureDeltaCtVoltsX100: remove
+          (the CT is read as RMS currents, not a peak voltage) - ReadCt: add - CtFundamentalChannelName,
+          CtPlainChannelName, CtDeviceType, MainsHz, CtRatio, CtPrimaryTurns, CtBurdenOhms,
+          CtGainX1000, AsyncCaptureDeltaCtMicroAmps: add, present iff ReadCt - ReadTemps:
+          add - HotChannelName, ColdChannelName, TempCalcMethod, ThermistorBeta, AsyncCaptureDeltaCelsiusX100:
+          now optional, present iff ReadTemps - ReadFlow: add - FlowChannelName, SendHz,
+          FlowMeterType, HzCalcMethod, GpmFromHzMethod, GallonsPerPulse, AsyncCaptureDeltaGpmX100:
+          now optional, present iff ReadFlow'
+        direct_dependencies:
+          structural:
+          - gpm.from.hz.method:000
+          - hz.calc.method:001
+          - pascal.case
+          - pico.board.variant:000
+          - positive.float
+          - positive.int
+          - spaceheat.name
+          - temp.calc.method:000
+          - uuid4.str
       '000':
         schema_url: https://schemas.electricity.works/types/pico.btu.meter.component.gt/000
-        created: '2026-12-16T16:55:00Z'
-        status: staging
+        created: '2026-09-21T19:50:00Z'
+        status: published
         summary: 'Initial Sema version (flattened from the scada PicoBtuMeterComponentGt
           runtime). ComponentAttributeClassId (cac UUID) -> DeviceType (gw1.device.type
           value, pascal.case): the device type lived on the referenced cac, not the
@@ -7035,7 +7066,6 @@ types:
           - pascal.case
           - pico.board.variant:000
           - positive.float
-          - positive.int
           - spaceheat.name
           - temp.calc.method:000
           - uuid4.str

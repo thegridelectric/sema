@@ -17,6 +17,30 @@ EXAMPLE_100 = example("async.btu.params", "100")
 EXAMPLE_110 = example("async.btu.params", "110")
 EXAMPLE_120 = example("async.btu.params", "120")
 
+FLOW_KEYS_120 = (
+    "FlowChannelName",
+    "SendHz",
+    "GallonsPerPulse",
+    "AsyncCaptureDeltaGpmX100",
+)
+TEMP_KEYS_120 = (
+    "HotChannelName",
+    "ColdChannelName",
+    "ThermistorBeta",
+    "AsyncCaptureDeltaCelsiusX100",
+)
+CT_KEYS_120 = (
+    "CtFundamentalChannelName",
+    "CtPlainChannelName",
+    "CtDeviceType",
+    "MainsHz",
+    "CtRatio",
+    "CtPrimaryTurns",
+    "CtBurdenOhms",
+    "CtGainX1000",
+    "AsyncCaptureDeltaCtMicroAmps",
+)
+
 
 def _load_fixture(name: str, version_dir: str) -> dict:
     fixture = Path(__file__).parent / "fixtures" / version_dir / name
@@ -196,7 +220,7 @@ def test_v120_example_reads_the_ct() -> None:
 
 
 def test_v120_every_axiom_has_a_mutation() -> None:
-    assert axioms("async.btu.params", "120") == {1: [], 2: [], 3: []}
+    assert axioms("async.btu.params", "120") == {1: [], 2: [], 3: [], 4: []}
 
 
 def test_v120_axiom_1_refuses_read_ct_true_without_a_ct_field() -> None:
@@ -227,12 +251,63 @@ def test_v120_axiom_3_refuses_read_temps_false_with_temperature_fields() -> None
     assert_refused(default_codec, mutated(EXAMPLE_120, mutate), 3)
 
 
+def test_v120_axiom_1_refuses_a_ct_without_its_device_type() -> None:
+    def mutate(p: dict) -> None:
+        del p["CtDeviceType"]
+
+    assert_refused(default_codec, mutated(EXAMPLE_120, mutate), 1)
+
+
+def test_v120_axiom_4_refuses_read_flow_false_with_flow_fields() -> None:
+    def mutate(p: dict) -> None:
+        p["ReadFlow"] = False
+
+    assert_refused(default_codec, mutated(EXAMPLE_120, mutate), 4)
+
+
+def test_v120_axiom_4_refuses_read_flow_without_a_flow_channel_name() -> None:
+    def mutate(p: dict) -> None:
+        del p["FlowChannelName"]
+
+    assert_refused(default_codec, mutated(EXAMPLE_120, mutate), 4)
+
+
+def test_v120_a_fresh_pico_posts_every_group_off() -> None:
+    """At boot a pico knows nothing yet; the scada's answer turns the groups on."""
+
+    def mutate(p: dict) -> None:
+        p["ReadFlow"] = False
+        p["ReadTemps"] = False
+        p["ReadCt"] = False
+        for k in FLOW_KEYS_120 + TEMP_KEYS_120 + CT_KEYS_120:
+            del p[k]
+
+    decoded = default_codec.from_dict(mutated(EXAMPLE_120, mutate))
+    assert isinstance(decoded, AsyncBtuParams)
+    assert decoded.flow_channel_name is None
+
+
+def test_v120_a_remote_ct_reads_neither_flow_nor_temps() -> None:
+    def mutate(p: dict) -> None:
+        p["ReadFlow"] = False
+        p["ReadTemps"] = False
+        for k in FLOW_KEYS_120 + TEMP_KEYS_120:
+            del p[k]
+
+    decoded = default_codec.from_dict(mutated(EXAMPLE_120, mutate))
+    assert isinstance(decoded, AsyncBtuParams)
+    assert decoded.read_ct is True
+    assert decoded.ct_device_type == "YhdcSct013100"
+    assert decoded.flow_channel_name is None and decoded.gallons_per_pulse is None
+
+
 def test_v120_ct_off_omits_the_ct_fields() -> None:
     def mutate(p: dict) -> None:
         p["ReadCt"] = False
         for k in (
             "CtFundamentalChannelName",
             "CtPlainChannelName",
+            "CtDeviceType",
             "MainsHz",
             "CtRatio",
             "CtPrimaryTurns",

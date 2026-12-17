@@ -1081,9 +1081,10 @@ types:
     versions:
       '000': definitions/types/operating.state.sequence/000.yaml
   pico.btu.meter.component.gt:
-    latest_version: '000'
+    latest_version: '001'
     versioning_strategy: literal
     versions:
+      '001': definitions/types/pico.btu.meter.component.gt/001.yaml
       '000': definitions/types/pico.btu.meter.component.gt/000.yaml
   pico.flow.module.component.gt:
     latest_version: '001'

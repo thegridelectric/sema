@@ -83,7 +83,9 @@ class AsyncBtuParams110(SemaType):
         """
         - ReadCtVoltage, CtChannelName, AsyncCaptureDeltaCtVoltsX100: remove (120 reads the CT as RMS currents, not a peak voltage)
         - ReadCt: add
-        - CtFundamentalChannelName, CtPlainChannelName, MainsHz, CtRatio, CtPrimaryTurns, CtBurdenOhms, CtGainX1000, AsyncCaptureDeltaCtMicroAmps: add, present iff ReadCt
+        - CtFundamentalChannelName, CtPlainChannelName, CtDeviceType, MainsHz, CtRatio, CtPrimaryTurns, CtBurdenOhms, CtGainX1000, AsyncCaptureDeltaCtMicroAmps: add, present iff ReadCt
+        - ReadFlow: add, true (a 110 pico always has a flow meter)
+        - FlowChannelName, SendHz, GallonsPerPulse, AsyncCaptureDeltaGpmX100: now optional, present iff ReadFlow
         """
         if self.read_ct_voltage:
             raise SemaType.upgrade_requires_context(
@@ -97,5 +99,6 @@ class AsyncBtuParams110(SemaType):
         data.pop("ct_channel_name", None)
         data.pop("async_capture_delta_ct_volts_x100", None)
         data["read_ct"] = False
+        data["read_flow"] = True
         data["version"] = "120"
         return AsyncBtuParams.model_validate(data)

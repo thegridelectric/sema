@@ -5,6 +5,7 @@
   "FlowChannelName": "scada",
   "HotChannelName": "scada",
   "ColdChannelName": "scada",
+  "ReadCtVoltage": false,
   "SendHz": false,
   "FlowMeterType": "MakeModel",
   "HzCalcMethod": "BasicExpWeightedAvg",
@@ -16,7 +17,5 @@
   "AsyncCaptureDeltaCelsiusX100": 0,
   "PicoBoardVariant": "PicoRaspberryWifi2040",
   "TypeName": "pico.btu.meter.component.gt",
-  "Version": "000",
-  "ReadTemps": true,
-  "ReadCt": false
+  "Version": "000"
 }
