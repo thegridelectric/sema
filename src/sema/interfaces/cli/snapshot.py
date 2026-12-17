@@ -33,23 +33,32 @@ from sema.tools.build_seed_definitions import (
 from sema.tools.build_seed_expanded import expand_seed
 from sema.tools.runtime_generation.generate_runtime import generate_runtime_from_dag
 from sema.tools.runtime_generation.helpers import render_local_names_yaml
+from sema.tools.rust_generation.gate import run_rust_gate
+from sema.tools.rust_generation.generate_runtime import (
+    RUST_RUNTIME_DIRS,
+    RUST_RUNTIME_FILES,
+    generate_rust_runtime_from_dag,
+)
 from sema.tools.snapshot_lint import lint_generated_tree
 
 _CHECK_STAGING_SOURCE = (
     Path(__file__).resolve().parents[2] / "tools" / "snapshot_check_staging.py"
 )
 
-# Files and directories the runtime generator owns inside a snapshot. Cleared
-# and rewritten on every build; the prepared `definitions/` and `indexes/` are
-# left alone.
+# Files and directories the runtime generators own inside a snapshot, in either
+# language. Cleared and rewritten on every build; the prepared `definitions/`
+# and `indexes/` are left alone.
 _RUNTIME_FILES = (
     "__init__.py",
     "base.py",
     "codec.py",
     "property_format.py",
     "roundtrip.py",
+    *RUST_RUNTIME_FILES,
 )
-_RUNTIME_DIRS = ("enums", "types", "samples", "tests")
+_RUNTIME_DIRS = tuple(
+    dict.fromkeys(("enums", "types", "samples", "tests", *RUST_RUNTIME_DIRS))
+)
 
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -110,6 +119,9 @@ or internal object models. Every schema `$id` lives under the
 spec live in the sema repo (https://github.com/thegridelectric/sema — start
 at `spec/primary.md`).
 
+{working_section}"""
+
+PYTHON_WORKING_SECTION = """\
 ## Working with Sema-typed data (rules that fight default idiom)
 
 - Construct and decode instances through the generated classes in this
@@ -121,6 +133,24 @@ at `spec/primary.md`).
 - Where a value is vocabulary-shaped, use its property format type, never
   bare `str`.
 """
+
+RUST_WORKING_SECTION = """\
+## Working with Sema-typed data (rules that fight default idiom)
+
+- This directory is a Rust module (`mod.rs`): mount it with `mod sema;` and
+  depend on `serde` (with `derive`) and `serde_json` (with `float_roundtrip`
+  and `preserve_order`). Mark the mount `#[rustfmt::skip]`: the snapshot is
+  formatted by rustfmt's defaults, not the crate's.
+- Construct and decode instances through the generated types in this
+  snapshot, never hand-built `serde_json` maps.
+- Decode with `from_bytes` / `from_dict` (or `codec::SemaCodec`), never bare
+  `serde_json::from_*`: those run the PascalCase check and the axioms.
+- Narrow every codec decode with `from_dict_as::<T>()` or `T::try_from`.
+- Where a value is vocabulary-shaped, use its property format type, never
+  bare `String` or `i64`.
+"""
+
+WORKING_SECTIONS = {"python": PYTHON_WORKING_SECTION, "rust": RUST_WORKING_SECTION}
 
 STAGING_SECTION = """
 ## ⚠ STAGING SNAPSHOT — PLEASE ONLY USE IN DEV
@@ -146,12 +176,14 @@ class SeedPolicy:
     staging_allow: frozenset[str]
     package_name: str | None
     vendor_dir: Path | None
+    language: str
 
 
 def seed_policy(seed_request_data: dict, seed_request_path: Path) -> SeedPolicy:
-    """Read and validate the seed's ``staging``, ``package_name`` and
-    ``vendor_dir`` entries. ``staging`` absent means refuse; ``vendor_dir``
-    is relative to the seed file."""
+    """Read and validate the seed's ``staging``, ``package_name``,
+    ``vendor_dir`` and ``language`` entries. ``staging`` absent means refuse;
+    ``vendor_dir`` is relative to the seed file; ``language`` absent means
+    python."""
     staging = seed_request_data.get("staging")
     allow: frozenset[str] = frozenset()
     if staging is not None:
@@ -179,7 +211,12 @@ def seed_policy(seed_request_data: dict, seed_request_path: Path) -> SeedPolicy:
         if not isinstance(vendor_dir_raw, str):
             raise ValueError("seed `vendor_dir` must be a path string")
         vendor_dir = (seed_request_path.parent / vendor_dir_raw).resolve()
-    return SeedPolicy(allow, package_name, vendor_dir)
+    language = seed_request_data.get("language", "python")
+    if language not in WORKING_SECTIONS:
+        raise ValueError(
+            f"seed `language` must be one of {sorted(WORKING_SECTIONS)}, got {language!r}"
+        )
+    return SeedPolicy(allow, package_name, vendor_dir, language)
 
 
 def _collect_staging_words(seed: dict, public_registry: dict) -> list[str]:
@@ -238,7 +275,11 @@ def _validate_staging_closure(
 
 
 def _write_snapshot_readme(
-    target_root: Path, staging: list[str], *, staging_allow: frozenset[str]
+    target_root: Path,
+    staging: list[str],
+    *,
+    staging_allow: frozenset[str],
+    language: str,
 ) -> None:
     """Every snapshot gets a README naming what the tree is (generated, never
     hand-edit), what Sema is, and the working rules, and ships
@@ -263,7 +304,9 @@ def _write_snapshot_readme(
             words="\n".join(f"- {word}" for word in staging)
         )
     (target_root / "README.md").write_text(
-        SNAPSHOT_README.format(staging_section=staging_section)
+        SNAPSHOT_README.format(
+            staging_section=staging_section, working_section=WORKING_SECTIONS[language]
+        )
     )
     if staging:
         print(
@@ -375,7 +418,12 @@ def prepare_snapshot(seed_request: Path) -> Path:
     # was kept, so the request that built a snapshot had to be reconstructed.)
     shutil.copyfile(seed_request_path, indexes_root / "seed_request.yaml")
 
-    _write_snapshot_readme(target_root, staging, staging_allow=policy.staging_allow)
+    _write_snapshot_readme(
+        target_root,
+        staging,
+        staging_allow=policy.staging_allow,
+        language=policy.language,
+    )
 
     registry = load_registry()
     copy_seed_definitions(target_root, seed)
@@ -451,6 +499,47 @@ def _run_samples_and_roundtrip(
         )
 
 
+def _run_python_reference(
+    staged_parent: Path, samples_dir: Path, import_root: str, out: Path
+) -> None:
+    """Record the Python runtime's wire bytes for each sample, for the Rust gate
+    to reproduce."""
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join(
+        [str(staged_parent), env.get("PYTHONPATH", "")]
+    ).rstrip(os.pathsep)
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "sema.tools.rust_generation.python_reference",
+            "--samples",
+            str(samples_dir),
+            "--import-root",
+            import_root,
+            "--out",
+            str(out),
+        ],
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(
+            "Recording the Python reference bytes failed (snapshot left unchanged):\n"
+            + result.stdout
+            + result.stderr
+        )
+
+
+def _snapshot_language(target_root: Path) -> str:
+    """The language the prepared snapshot's seed asks for."""
+    seed_request = target_root / "indexes" / "seed_request.yaml"
+    with seed_request.open() as handle:
+        return seed_policy(yaml.safe_load(handle), seed_request).language
+
+
 def _swap_runtime_into(target_root: Path, staged: Path) -> None:
     """Replace the runtime portion of ``target_root`` with the staged tree.
 
@@ -482,6 +571,7 @@ def build_snapshot_runtime(package_name: str, *, strict_lint: bool = False) -> P
     seed = load_seed(expanded_seed)
     restricted_registry = load_seed(target_root / "definitions" / "registry.yaml")
     import_root = f"{package_name}.sema"
+    language = _snapshot_language(target_root)
 
     # Generate into a staged tree, gate it there, and swap into place only on
     # green. The staged package lives at ``<tmp>/<package_name>/sema`` so its
@@ -503,10 +593,13 @@ def build_snapshot_runtime(package_name: str, *, strict_lint: bool = False) -> P
         )
 
         # ruff format (in place) + ruff check / mypy report. Format makes a
-        # re-build a zero diff; check/mypy surface generator bugs.
-        violations = lint_generated_tree(staged, strict=strict_lint)
-        for violation in violations:
-            print(f"[lint] {violation}")
+        # re-build a zero diff; check/mypy surface generator bugs. A Rust
+        # snapshot ships none of the Python runtime: it is generated only to
+        # write the samples and the reference bytes the Rust runtime must match.
+        if language == "python":
+            violations = lint_generated_tree(staged, strict=strict_lint)
+            for violation in violations:
+                print(f"[lint] {violation}")
 
         # Generate samples/ and run the per-type round-trip gate (the atn.bid
         # guard). Raises on failure, leaving the previous snapshot untouched.
@@ -516,6 +609,24 @@ def build_snapshot_runtime(package_name: str, *, strict_lint: bool = False) -> P
             staged / "samples",
             import_root,
         )
+
+        if language == "rust":
+            rust_staged = staged_parent / "rust" / "sema"
+            generate_rust_runtime_from_dag(
+                rust_staged, seed, restricted_registry, local_names=local_names
+            )
+            shutil.copytree(staged / "samples", rust_staged / "samples")
+            reference = staged_parent / "python_reference.json"
+            _run_python_reference(
+                staged_parent, staged / "samples", import_root, reference
+            )
+            run_rust_gate(
+                rust_staged,
+                rust_staged / "samples",
+                reference,
+                strict_lint=strict_lint,
+            )
+            staged = rust_staged
 
         _swap_runtime_into(target_root, staged)
 

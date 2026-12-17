@@ -1,0 +1,9 @@
+    /// - UnmetLoadPenaltyEnabled: add, assigned false
+    /// - UnmetLoadPenaltyWeight: add, assigned 10
+    pub fn upgrade(&self) -> Result<{{ flo_tuning_bruce_002_class_name }}, SemaError> {
+        let mut data = self.to_dict();
+        data.insert("UnmetLoadPenaltyEnabled".into(), Value::Bool(false));
+        data.insert("UnmetLoadPenaltyWeight".into(), Value::from(10.0));
+        data.insert("Version".into(), Value::from("002"));
+        {{ flo_tuning_bruce_002_class_name }}::from_dict(&Value::Object(data))
+    }

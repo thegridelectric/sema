@@ -1,0 +1,14 @@
+    /// Axiom 1: StepListLengths
+    /// StepDurationMinutes, HpAvgWList and StoreWhList SHALL have the same length.
+    fn check_axiom_1(&self) -> Result<(), SemaError> {
+        let n = self.step_duration_minutes.len();
+        if self.hp_avg_w_list.len() != n || self.store_wh_list.len() != n {
+            return Err(SemaError::invalid(format!(
+                "Axiom 1 (StepListLengths) failed: StepDurationMinutes ({n}), HpAvgWList ({}) and StoreWhList \
+                 ({}) must have the same length.",
+                self.hp_avg_w_list.len(),
+                self.store_wh_list.len()
+            )));
+        }
+        Ok(())
+    }

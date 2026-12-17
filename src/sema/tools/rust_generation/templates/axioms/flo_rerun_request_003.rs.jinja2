@@ -1,0 +1,41 @@
+    /// Axiom 1: ForcedStepsWithinHorizon
+    /// Each element of HpForcedOnSteps and HpForcedOffSteps SHALL be an integer in the half-open
+    /// range from 0 up to but not including the length of Params.StepDurationMinutes.
+    fn check_axiom_1(&self) -> Result<(), SemaError> {
+        let horizon = self.params_step_count() as i64;
+        for (name, steps) in [("hp_forced_on_steps", &self.hp_forced_on_steps), ("hp_forced_off_steps", &self.hp_forced_off_steps)] {
+            let out_of_range: Vec<i64> = steps.iter().map(|s| **s).filter(|s| !(0 <= *s && *s < horizon)).collect();
+            if !out_of_range.is_empty() {
+                return Err(SemaError::invalid(format!(
+                    "Axiom 1 (ForcedStepsWithinHorizon) failed: {name} must be in [0, {horizon}), got {out_of_range:?}."
+                )));
+            }
+        }
+        Ok(())
+    }
+
+    /// Axiom 2: ForcedOnOffDisjoint
+    /// No step index SHALL appear in both HpForcedOnSteps and HpForcedOffSteps.
+    fn check_axiom_2(&self) -> Result<(), SemaError> {
+        let off: Vec<i64> = self.hp_forced_off_steps.iter().map(|s| **s).collect();
+        let mut both: Vec<i64> = self.hp_forced_on_steps.iter().map(|s| **s).filter(|s| off.contains(s)).collect();
+        both.sort_unstable();
+        both.dedup();
+        if !both.is_empty() {
+            return Err(SemaError::invalid(format!(
+                "Axiom 2 (ForcedOnOffDisjoint) failed: steps cannot be forced both on and off: {both:?}."
+            )));
+        }
+        Ok(())
+    }
+
+    /// The number of steps in the wrapped params, whichever version they are.
+    fn params_step_count(&self) -> usize {
+        match &self.params {
+            {{ flo_rerun_request_003_class_name }}Params::{{ flo_params_001_class_name }}(params) => params.step_duration_minutes.len(),
+            {{ flo_rerun_request_003_class_name }}Params::{{ flo_params_002_class_name }}(params) => params.step_duration_minutes.len(),
+            {{ flo_rerun_request_003_class_name }}Params::{{ flo_params_003_class_name }}(params) => params.step_duration_minutes.len(),
+            {{ flo_rerun_request_003_class_name }}Params::{{ flo_params_004_class_name }}(params) => params.step_duration_minutes.len(),
+            {{ flo_rerun_request_003_class_name }}Params::{{ flo_params_005_class_name }}(params) => params.step_duration_minutes.len(),
+        }
+    }

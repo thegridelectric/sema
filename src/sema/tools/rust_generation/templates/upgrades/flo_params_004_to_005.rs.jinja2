@@ -1,0 +1,12 @@
+    /// - COP model is lift-based: CopLwtCoeff -> CopLwtMinusOatCoeff; CopOatCoeff, CopMin,
+    ///   CopMinOatF dropped
+    pub fn upgrade(&self) -> Result<{{ flo_params_005_class_name }}, SemaError> {
+        let mut data = self.to_dict();
+        let coeff = data.shift_remove("CopLwtCoeff").unwrap_or(Value::Null);
+        data.insert("CopLwtMinusOatCoeff".into(), coeff);
+        for dropped in ["CopOatCoeff", "CopMin", "CopMinOatF"] {
+            data.shift_remove(dropped);
+        }
+        data.insert("Version".into(), Value::from("005"));
+        {{ flo_params_005_class_name }}::from_dict(&Value::Object(data))
+    }

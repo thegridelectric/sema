@@ -1,0 +1,12 @@
+    /// - Experimental: add, an open container for knobs under tuning
+    /// - UnmetLoadPenaltyEnabled, UnmetLoadPenaltyWeight: move into Experimental
+    pub fn upgrade(&self) -> Result<{{ flo_tuning_bruce_003_class_name }}, SemaError> {
+        let mut data = self.to_dict();
+        let mut experimental = Map::new();
+        for key in ["UnmetLoadPenaltyEnabled", "UnmetLoadPenaltyWeight"] {
+            experimental.insert(key.into(), data.shift_remove(key).unwrap_or(Value::Null));
+        }
+        data.insert("Experimental".into(), Value::Object(experimental));
+        data.insert("Version".into(), Value::from("003"));
+        {{ flo_tuning_bruce_003_class_name }}::from_dict(&Value::Object(data))
+    }

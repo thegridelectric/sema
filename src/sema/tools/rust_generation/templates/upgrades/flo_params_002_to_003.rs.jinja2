@@ -1,0 +1,9 @@
+    /// - Tuning: flo.tuning.bruce 001 -> 002
+    pub fn upgrade(&self) -> Result<{{ flo_params_003_class_name }}, SemaError> {
+        let mut data = self.to_dict();
+        if let {{ flo_params_002_class_name }}Tuning::{{ flo_tuning_bruce_001_class_name }}(tuning) = &self.tuning {
+            data.insert("Tuning".into(), Value::Object(tuning.upgrade()?.to_dict()));
+        }
+        data.insert("Version".into(), Value::from("003"));
+        {{ flo_params_003_class_name }}::from_dict(&Value::Object(data))
+    }

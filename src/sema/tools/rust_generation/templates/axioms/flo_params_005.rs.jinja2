@@ -1,0 +1,87 @@
+    /// Axiom 1: StepListLengths
+    /// StepDurationMinutes, PriceUsdMwhList, OatFList, LoadKwhList and RswtFList SHALL be non-empty and of the same length.
+    fn check_axiom_1(&self) -> Result<(), SemaError> {
+        let lengths = [
+            ("StepDurationMinutes", self.step_duration_minutes.len()),
+            ("PriceUsdMwhList", self.price_usd_mwh_list.len()),
+            ("OatFList", self.oat_f_list.len()),
+            ("LoadKwhList", self.load_kwh_list.len()),
+            ("RswtFList", self.rswt_f_list.len()),
+        ];
+        let all_equal = lengths.iter().all(|(_, n)| *n == lengths[0].1);
+        if !all_equal || lengths[0].1 == 0 {
+            let shown: Vec<String> = lengths.iter().map(|(name, n)| format!("'{name}': {n}")).collect();
+            return Err(SemaError::invalid(format!(
+                "Axiom 1 (StepListLengths) failed: the per-step lists must be non-empty and of one length; got {}{}{}.",
+                "{",
+                shown.join(", "),
+                "}"
+            )));
+        }
+        Ok(())
+    }
+
+    /// Axiom 2: ThermoclinesWithinTheStore
+    /// InitialThermocline1 SHALL be at most InitialThermocline2, and InitialThermocline2 SHALL be
+    /// at most TempSensorsPerTank times TanksModeled.
+    fn check_axiom_2(&self) -> Result<(), SemaError> {
+        let top = *self.temp_sensors_per_tank * *self.tanks_modeled;
+        let (t1, t2) = (*self.initial_thermocline1, *self.initial_thermocline2);
+        if !(t1 <= t2 && t2 <= top) {
+            return Err(SemaError::invalid(format!(
+                "Axiom 2 (ThermoclinesWithinTheStore) failed: need InitialThermocline1 ({t1}) <= \
+                 InitialThermocline2 ({t2}) <= TempSensorsPerTank * TanksModeled ({top})."
+            )));
+        }
+        Ok(())
+    }
+
+    /// Axiom 3: BufferIsOneTank
+    /// If SeasonalStorageMode is BufferOnly, TanksModeled SHALL be 1.
+    fn check_axiom_3(&self) -> Result<(), SemaError> {
+        if self.seasonal_storage_mode.value() == "BufferOnly" && *self.tanks_modeled != 1 {
+            return Err(SemaError::invalid(format!(
+                "Axiom 3 (BufferIsOneTank) failed: BufferOnly models one tank; got TanksModeled {}.",
+                *self.tanks_modeled
+            )));
+        }
+        Ok(())
+    }
+
+    /// Axiom 4: PriceBounds
+    /// PriceMinUsdMwh SHALL be less than PriceMaxUsdMwh.
+    fn check_axiom_4(&self) -> Result<(), SemaError> {
+        if self.price_min_usd_mwh.partial_cmp(&self.price_max_usd_mwh) != Some(std::cmp::Ordering::Less) {
+            return Err(SemaError::invalid(format!(
+                "Axiom 4 (PriceBounds) failed: PriceMinUsdMwh ({}) must be less than PriceMaxUsdMwh ({}).",
+                float_repr(self.price_min_usd_mwh),
+                float_repr(self.price_max_usd_mwh)
+            )));
+        }
+        Ok(())
+    }
+
+    /// Axiom 5: PreviousRunTogether
+    /// PreviousOptimalPath and PreviousEstimateElecUsdMwhNow SHALL be both present or both
+    /// absent.
+    fn check_axiom_5(&self) -> Result<(), SemaError> {
+        if self.previous_optimal_path.is_none() != self.previous_estimate_elec_usd_mwh_now.is_none() {
+            return Err(SemaError::invalid(
+                "Axiom 5 (PreviousRunTogether) failed: PreviousOptimalPath and \
+                 PreviousEstimateElecUsdMwhNow must be both present or both absent.",
+            ));
+        }
+        Ok(())
+    }
+
+    /// Axiom 6: NonPositiveCopLiftCoefficient
+    /// CopLwtMinusOatCoeff SHALL be at most zero.
+    fn check_axiom_6(&self) -> Result<(), SemaError> {
+        if self.cop_lwt_minus_oat_coeff > 0.0 {
+            return Err(SemaError::invalid(format!(
+                "Axiom 6 (NonPositiveCopLiftCoefficient) failed: CopLwtMinusOatCoeff must be at most zero, got {}.",
+                float_repr(self.cop_lwt_minus_oat_coeff)
+            )));
+        }
+        Ok(())
+    }

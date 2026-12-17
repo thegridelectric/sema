@@ -1,0 +1,29 @@
+    /// Axiom 1: PenaltyListLengths
+    /// RswtPenaltyUsdList, StabilityPenaltyUsdList and ShortCyclePenaltyUsdList SHALL have the
+    /// same length.
+    fn check_axiom_1(&self) -> Result<(), SemaError> {
+        let n = self.rswt_penalty_usd_list.len();
+        if self.stability_penalty_usd_list.len() != n || self.short_cycle_penalty_usd_list.len() != n {
+            return Err(SemaError::invalid(format!(
+                "Axiom 1 (PenaltyListLengths) failed: RswtPenaltyUsdList ({n}), StabilityPenaltyUsdList ({}) \
+                 and ShortCyclePenaltyUsdList ({}) must have the same length.",
+                self.stability_penalty_usd_list.len(),
+                self.short_cycle_penalty_usd_list.len()
+            )));
+        }
+        Ok(())
+    }
+
+    /// Axiom 2: TerminalCostBound
+    /// TerminalCostUsd SHALL be at most TerminalCostEmptyStoreUsd.
+    fn check_axiom_2(&self) -> Result<(), SemaError> {
+        if self.terminal_cost_usd > self.terminal_cost_empty_store_usd {
+            return Err(SemaError::invalid(format!(
+                "Axiom 2 (TerminalCostBound) failed: TerminalCostUsd ({}) must be at most \
+                 TerminalCostEmptyStoreUsd ({}).",
+                float_repr(self.terminal_cost_usd),
+                float_repr(self.terminal_cost_empty_store_usd)
+            )));
+        }
+        Ok(())
+    }

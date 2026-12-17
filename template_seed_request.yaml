@@ -22,6 +22,9 @@
 #   package_name: gjk          The generated package name, for `regen`.
 #   vendor_dir: ./sema         Where `sema snapshot regen <seed>` mirrors the
 #                              snapshot, relative to this file.
+#   language: rust             The runtime's language: python (absent) or rust.
+#                              A Rust build is gated byte-for-byte against the
+#                              Python runtime, and needs cargo and rustfmt.
 
 initial_targets:
   types:
